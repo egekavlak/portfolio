@@ -1,25 +1,24 @@
 <?php
 /**
- * php/delete_project.php — Proje sil (Admin)
+ * php/delete_project.php — Proje sil (Admin) — görselleriyle birlikte
  */
-session_start();
-header('Content-Type: application/json; charset=utf-8');
+require_once '../includes/auth.php';
+requireAdminApi();
+require_once '../includes/helpers.php';
 
-if (!isset($_SESSION['admin_id'])) {
-    die(json_encode(['success'=>false,'message'=>'Yetkisiz erişim.']));
-}
-
-require_once '../includes/db.php';
-$body = json_decode(file_get_contents('php://input'), true);
-$id   = (int)($body['id'] ?? 0);
-
-if ($id <= 0) die(json_encode(['success'=>false,'message'=>'Geçersiz ID.']));
+$id = (int)(jsonBody()['id'] ?? 0);
+if ($id <= 0) apiOut(false, 'Geçersiz proje.');
 
 try {
-    $db   = getDB();
-    $stmt = $db->prepare('DELETE FROM projects WHERE id = ?');
-    $stmt->execute([$id]);
-    echo json_encode(['success'=>true]);
+    $db = getDB();
+    $base = realpath(dirname(__DIR__) . '/uploads/projects');
+    foreach (projectImages($db, $id) as $img) {
+        $file = realpath(dirname(__DIR__) . '/' . $img['path']);
+        if ($file && $base && str_starts_with($file, $base . DIRECTORY_SEPARATOR)) @unlink($file);
+    }
+    $db->prepare('DELETE FROM project_images WHERE project_id = ?')->execute([$id]);
+    $db->prepare('DELETE FROM projects WHERE id = ?')->execute([$id]);
+    apiOut(true, 'Proje silindi.');
 } catch (Exception $e) {
-    echo json_encode(['success'=>false,'message'=>'Silme başarısız.']);
+    apiOut(false, 'Silme başarısız.');
 }

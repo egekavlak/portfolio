@@ -1,22 +1,21 @@
 <?php
 /**
- * php/mark_read.php — Mesajı okundu işaretle
+ * php/mark_read.php — Mesajı okundu / okunmadı işaretle (Admin)
+ * Gövde: { id, status: "read" | "new" }  (status yoksa "read")
  */
-session_start();
-header('Content-Type: application/json; charset=utf-8');
 
-if (!isset($_SESSION['admin_id'])) {
-    die(json_encode(['success'=>false]));
-}
-
+require_once '../includes/auth.php';
+requireAdminApi();
 require_once '../includes/db.php';
-$body = json_decode(file_get_contents('php://input'), true);
-$id   = (int)($body['id'] ?? 0);
+
+$b      = jsonBody();
+$id     = (int)($b['id'] ?? 0);
+$status = ($b['status'] ?? 'read') === 'new' ? 'new' : 'read';
+if ($id <= 0) apiOut(false, 'Geçersiz mesaj.');
 
 try {
-    $db = getDB();
-    $db->prepare("UPDATE messages SET status='read' WHERE id=?")->execute([$id]);
-    echo json_encode(['success'=>true]);
+    getDB()->prepare('UPDATE messages SET status = ? WHERE id = ?')->execute([$status, $id]);
+    apiOut(true, '', ['status' => $status]);
 } catch (Exception $e) {
-    echo json_encode(['success'=>false]);
+    apiOut(false, 'Veritabanı hatası.');
 }

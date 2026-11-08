@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /php/
+Disallow: /data/
+Disallow: /includes/
+
+Sitemap: /sitemap.php

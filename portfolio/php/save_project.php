@@ -1,41 +1,63 @@
 <?php
 /**
- * php/save_project.php — Proje kaydet (Admin)
+ * php/save_project.php — Proje ekle / güncelle (Admin)
+ * Gövdede id varsa günceller, yoksa yeni proje ekler.
  */
-session_start();
-header('Content-Type: application/json; charset=utf-8');
 
-if (!isset($_SESSION['admin_id'])) {
-    die(json_encode(['success'=>false,'message'=>'Yetkisiz erişim.']));
-}
-
+require_once '../includes/auth.php';
+requireAdminApi();
 require_once '../includes/db.php';
+require_once '../includes/schema.php';
 
-$body = json_decode(file_get_contents('php://input'), true);
+$b = jsonBody();
 
-$title       = trim($body['title']       ?? '');
-$description = trim($body['description'] ?? '');
-$category    = trim($body['category']    ?? 'frontend');
-$tags        = trim($body['tags']        ?? '');
-$emoji       = trim($body['emoji']       ?? '🖥️');
-$demo_url    = trim($body['demo_url']    ?? '');
-$github_url  = trim($body['github_url']  ?? '');
+$id          = (int)($b['id'] ?? 0);
+$title       = trim($b['title']       ?? '');
+$description = trim($b['description'] ?? '');
+$bullets     = implode("\n", splitBullets($b['bullets'] ?? ''));
+$category    = trim($b['category']    ?? 'frontend');
+$tags        = trim($b['tags']        ?? '');
+$emoji       = trim($b['emoji']       ?? '') ?: '🖥️';
+$demo_url    = trim($b['demo_url']    ?? '');
+$github_url  = trim($b['github_url']  ?? '');
+$is_active   = !empty($b['is_active']) ? 1 : 0;
+$sort_order  = (int)($b['sort_order'] ?? 0);
+$content     = trim(str_replace("\r", '', (string)($b['content'] ?? '')));
+$slugIn      = trim((string)($b['slug'] ?? ''));
 
-if (strlen($title) < 2 || strlen($description) < 5) {
-    die(json_encode(['success'=>false,'message'=>'Başlık ve açıklama zorunludur.']));
+if (mb_strlen($title) < 2 || mb_strlen($description) < 5) {
+    apiOut(false, 'Başlık (en az 2) ve açıklama (en az 5 karakter) zorunlu.');
 }
-
-$allowed_cats = ['frontend','fullstack','php'];
-if (!in_array($category, $allowed_cats)) $category = 'frontend';
+if (!in_array($category, ['frontend', 'fullstack', 'php'], true)) $category = 'frontend';
+foreach (['demo_url' => $demo_url, 'github_url' => $github_url] as $field => $url) {
+    // http(s) bağlantısı ya da site içi göreli yol (ör. araclar.html, #hero) kabul edilir
+    if ($url !== '' && !preg_match('~^(https?://|[a-z0-9_./#-]+$)~i', $url)) {
+        apiOut(false, ($field === 'demo_url' ? 'Demo' : 'GitHub') . ' bağlantısı geçersiz.');
+    }
+}
 
 try {
-    $db   = getDB();
+    $db = getDB();
+    ensureSchema($db);
+    // Slug boşsa başlıktan üretilir; her durumda benzersiz yapılır
+    $slug = uniqueSlug($db, 'projects', $slugIn !== '' ? $slugIn : $title, $id);
+    $vals = [$title, $description, $bullets, $category, $tags, $emoji, $demo_url, $github_url, $is_active, $sort_order, $content, $slug];
+
+    if ($id > 0) {
+        $stmt = $db->prepare(
+            'UPDATE projects SET title=?, description=?, bullets=?, category=?, tags=?, emoji=?, demo_url=?, github_url=?, is_active=?, sort_order=?, content=?, slug=?, updated_at=?
+             WHERE id=?'
+        );
+        $stmt->execute([...$vals, dbNow(), $id]);
+        apiOut(true, 'Proje güncellendi.', ['id' => $id, 'slug' => $slug]);
+    }
+
     $stmt = $db->prepare(
-        'INSERT INTO projects (title, description, category, tags, emoji, demo_url, github_url, is_active, created_at)
-         VALUES (?,?,?,?,?,?,?,1,NOW())'
+        'INSERT INTO projects (title, description, bullets, category, tags, emoji, demo_url, github_url, is_active, sort_order, content, slug, created_at)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)'
     );
-    $stmt->execute([$title, $description, $category, $tags, $emoji, $demo_url, $github_url]);
-    echo json_encode(['success'=>true,'message'=>'Proje eklendi.','id'=>$db->lastInsertId()]);
+    $stmt->execute([...$vals, dbNow()]);
+    apiOut(true, 'Proje eklendi.', ['id' => (int)$db->lastInsertId(), 'slug' => $slug]);
 } catch (Exception $e) {
-    echo json_encode(['success'=>false,'message'=>'Veritabanı hatası.']);
+    apiOut(false, 'Veritabanı hatası.');
 }

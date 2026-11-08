@@ -18,12 +18,14 @@ CREATE TABLE IF NOT EXISTS projects (
   id          INT AUTO_INCREMENT PRIMARY KEY,
   title       VARCHAR(200)  NOT NULL,
   description TEXT          NOT NULL,
+  bullets     TEXT          NULL,          -- kartta görünen maddeler (her satır bir madde)
   category    ENUM('frontend','fullstack','php') DEFAULT 'frontend',
   tags        VARCHAR(300)  DEFAULT '',
   emoji       VARCHAR(10)   DEFAULT '🖥️',
   demo_url    VARCHAR(500)  DEFAULT '',
   github_url  VARCHAR(500)  DEFAULT '',
   is_active   TINYINT(1)    DEFAULT 1,
+  sort_order  INT           NOT NULL DEFAULT 0,   -- küçük sayı önce gösterilir
   created_at  DATETIME      DEFAULT CURRENT_TIMESTAMP,
   updated_at  DATETIME      DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -50,6 +52,16 @@ CREATE TABLE IF NOT EXISTS admins (
   username      VARCHAR(80)  NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   created_at    DATETIME     DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ──────────────────────────────────────
+-- 3b. CV bilgileri (admin panelinden düzenlenir, tek satır JSON)
+--     Tablo yoksa ilk kayıtta otomatik oluşturulur.
+-- ──────────────────────────────────────
+CREATE TABLE IF NOT EXISTS cv_profile (
+  id         INT PRIMARY KEY,
+  data       MEDIUMTEXT NOT NULL,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ──────────────────────────────────────

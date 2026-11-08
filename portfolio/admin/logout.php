@@ -1,10 +1,13 @@
 <?php
 /**
- * admin/logout.php — Güvenli Çıkış
+ * admin/logout.php — Güvenli çıkış
  */
-session_start();
-session_unset();
+require_once '../includes/auth.php';
+$_SESSION = [];
+if (ini_get('session.use_cookies')) {
+    $p = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 3600, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+}
 session_destroy();
-setcookie('remember_token', '', time() - 3600, '/');
-header('Location: login.php');
+header('Location: login.php?bye=1');
 exit;

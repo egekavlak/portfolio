@@ -1,0 +1,22 @@
+{
+  "name": "Ege Kavlak — Araçlar",
+  "short_name": "Araçlar",
+  "description": "Kariyer, öğrenci ve geliştirici araçları: CV eşleştirici, not ortalaması, SQL oyun alanı, QR, döviz ve daha fazlası. İnternetsiz de çalışır.",
+  "lang": "tr",
+  "start_url": "araclar.html?kaynak=uygulama",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Not ortalaması", "url": "araclar.html#gano" },
+    { "name": "Bilgi kartları", "url": "araclar.html#kart" },
+    { "name": "QR kod", "url": "araclar.html#qr" },
+    { "name": "Başvuru panosu", "url": "araclar.html#basvuru" }
+  ]
+}

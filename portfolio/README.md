@@ -7,38 +7,87 @@ Web Programlama dersi kapsamında geliştirilmiş kişisel portfolyo web sitesi.
 ```
 portfolio/
 ├── index.html              ← Ana portfolyo sayfası
+├── baslat.command          ← Çift tıkla: yerel sunucuyu başlatır (MAMP gerekmez)
+├── router.php              ← Yerel sunucu yönlendiricisi (data/, includes/ vb. engeller)
+├── data/portfolio.sqlite   ← SQLite veritabanı (otomatik oluşur)
 ├── create_admin.php        ← Admin şifre hash oluşturucu (kurulum sonrası sil!)
 ├── css/
 │   └── style.css           ← Tüm stiller (CSS Değişkenleri, Flexbox/Grid, Responsive)
 ├── js/
 │   └── main.js             ← Tüm JS (DOM, AJAX, Validasyon, Slider, Typed Effect)
+├── css/home.css            ← Ana sayfa stili (bento tasarım, açık/koyu tema)
 ├── php/
-│   ├── get_projects.php    ← AJAX: Projeleri DB'den çeker
+│   ├── get_projects.php    ← AJAX: Yayındaki projeleri sıralı çeker
 │   ├── send_message.php    ← AJAX: İletişim formunu DB'ye kaydeder
-│   ├── save_project.php    ← Admin: Yeni proje ekler
+│   ├── save_project.php    ← Admin: Proje ekler / günceller
+│   ├── toggle_project.php  ← Admin: Projeyi sitede gösterir / gizler
 │   ├── delete_project.php  ← Admin: Proje siler
-│   └── mark_read.php       ← Admin: Mesajı okundu işaretler
+│   ├── mark_read.php       ← Admin: Mesajı okundu / okunmadı işaretler
+│   ├── delete_message.php  ← Admin: Mesaj siler
+│   ├── save_cv.php         ← Admin: CV bilgilerini kaydeder
+│   └── change_password.php ← Admin: Şifre değiştirir
 ├── includes/
-│   └── db.php              ← PDO bağlantısı + yardımcı fonksiyonlar
+│   ├── db.php              ← PDO bağlantısı + yardımcı fonksiyonlar
+│   ├── auth.php            ← Admin oturumu, zaman aşımı, API koruması
+│   └── schema.php          ← Eksik sütunları (bullets, sort_order) otomatik ekler
 ├── admin/
-│   ├── login.php           ← Admin giriş sayfası (Session)
-│   ├── dashboard.php       ← Admin yönetim paneli
+│   ├── login.php           ← Admin girişi (5 hatalı denemede 60 sn bekleme)
+│   ├── dashboard.php       ← Panel: Genel bakış · Projeler · Mesajlar · CV · Ayarlar
+│   ├── admin.css / admin.js← Panelin stili ve etkileşimleri
 │   └── logout.php          ← Güvenli çıkış
 └── sql/
     └── portfolio_db.sql    ← Veritabanı şeması + örnek veriler
 ```
 
-## ⚙️ Kurulum (XAMPP/WAMP)
+## ⚙️ Kurulum
 
-1. **Klasörü kopyala:** `portfolio/` klasörünü `htdocs/` (XAMPP) içine taşı
-2. **Veritabanını içe aktar:**
-   - phpMyAdmin'i aç → Yeni veritabanı oluştur (gerekmiyor, SQL zaten oluşturuyor)
-   - `sql/portfolio_db.sql` dosyasını **Import** ile içe aktar
-3. **DB bağlantısını ayarla:** `includes/db.php` içinde kullanıcı adı/şifreyi güncelle
-4. **Tarayıcıda aç:** `http://localhost/portfolio/`
-5. **Admin paneli:** `http://localhost/portfolio/admin/login.php`
-   - Varsayılan: `admin` / `password` ← değiştirmeyi unutma!
-6. **Kendi şifreni oluştur:** `http://localhost/portfolio/create_admin.php` → kullandıktan sonra sil
+### Kolay yol — MAMP gerekmez (SQLite)
+1. `portfolio/baslat.command` dosyasına **çift tıkla** (ya da terminalde `./baslat.command`).
+2. Tarayıcı kendiliğinden açılır: `http://localhost:8000`
+3. Admin paneli: `http://localhost:8000/admin/login.php` — varsayılan `admin` / `password`
+   → ilk girişte **Ayarlar** sekmesinden şifreni değiştir.
+
+Veritabanı `data/portfolio.sqlite` dosyasıdır; ilk açılışta tablolar, admin hesabı ve
+örnek projelerle otomatik oluşur. Sıfırlamak için bu dosyayı silmen yeterli.
+Gereken tek şey PHP (`php -v`); yoksa `brew install php`.
+
+### MySQL ile (MAMP / XAMPP)
+1. `includes/db.php` içinde `DB_DRIVER` değerini `'mysql'` yap, bağlantı bilgilerini doldur.
+2. phpMyAdmin'den `sql/portfolio_db.sql` dosyasını içe aktar.
+3. `http://localhost:8888/portfolio/` (MAMP) adresinden aç.
+
+## ✨ Özellikler
+
+| Özellik | Nerede |
+|---|---|
+| Bento ana sayfa, kaydırma efektleri, açık/koyu tema | `index.php` |
+| Türkçe / İngilizce (`?lang=en`, tarayıcı dili algılanır) | `includes/i18n.php` |
+| Proje detay sayfaları + ekran görüntüsü galerisi | `proje.php?slug=…` |
+| Blog (Markdown, taslak/yayında) | `blog.php`, `yazi.php` |
+| Sertifikalar ve referanslar (boşken gizli) | ana sayfa, panel |
+| GitHub repoları (1 saat önbellek) | `php/github.php` |
+| 31 online araç (şifre, slug, JSON, kelime sayacı, görsel sıkıştırma dahil) | `araclar.html` |
+| CV Maker: 3 şablon, PDF, paylaşım bağlantısı | ana sayfa, `php/cv_share.php` |
+| Çerezsiz ziyaretçi istatistikleri | panel › İstatistikler |
+| Spam koruması (tuzak alan, süre, hız sınırı) + e-posta bildirimi | `php/send_message.php` |
+| Veritabanı yedeği indirme | panel › Ayarlar |
+| SEO: paylaşım kartı, site haritası, yapılandırılmış veri | `sitemap.php`, `img/og.png` |
+
+## 🚀 Yayına alma (hosting)
+
+PHP 8+ destekleyen herhangi bir paylaşımlı hosting yeterli (cPanel/Plesk). MySQL gerekmez.
+
+1. **Önce yedek al:** Panel › Ayarlar › *Veritabanı yedeğini indir*.
+2. `portfolio/` klasörünün **içindekileri** hostingdeki `public_html/` klasörüne yükle. `_yedek_eski_tasarim/` ve `baslat.command` gerekmez.
+3. Yerel verilerini taşımak için `data/portfolio.sqlite` dosyasını da yükle (yüklemezsen ilk açılışta varsayılan verilerle oluşur).
+4. `data/` ve `uploads/` klasörlerine yazma izni ver (genelde 755; olmazsa 775).
+5. `/admin/login.php` ile gir ve **şifreni değiştir** (Ayarlar).
+6. Panel › Ayarlar › *Site adresi* alanına alan adını yaz (ör. `https://egekavlak.com`).
+7. `robots.txt` içindeki satırı tam adresle güncelle: `Sitemap: https://egekavlak.com/sitemap.php`
+8. Hosting panelinden **SSL (Let's Encrypt)** aç.
+9. Google Search Console'a siteyi ekleyip site haritasını gönder.
+
+`.htaccess` dosyaları `data/`, `includes/`, `sql/` klasörlerini tarayıcıya kapatır ve `uploads/` içinde PHP çalışmasını engeller (Apache). Nginx kullanan hostingte bu kuralların sunucu ayarına eklenmesi gerekir.
 
 ## ✅ Gereksinimleri Karşılama Listesi
 

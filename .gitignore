@@ -1,0 +1,23 @@
+# ── Gizli / çalışma anında oluşan veriler (asla GitHub'a gitmesin) ──
+# SQLite veritabanı: mesajlar, e-postalar, admin şifresi, ayarlar
+portfolio/data/*
+!portfolio/data/.htaccess
+# Panelden yüklenen fotoğraflar (klasör yapısı ve koruma dosyası kalsın)
+portfolio/uploads/**/*
+!portfolio/uploads/**/
+!portfolio/uploads/.htaccess
+!portfolio/uploads/**/.gitkeep
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# ── Yedekler ve proje dışı klasörler ──
+portfolio/_yedek_eski_tasarim/
+portfolio-yukle/
+*.zip
+tasarim-ornekleri/
+
+# ── Sistem dosyaları ──
+.DS_Store
+node_modules/
+*.log
