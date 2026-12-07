@@ -103,7 +103,7 @@ if (statsEl) {
    4. PROJELER — AJAX (PHP) + yığın kartlar
 ══════════════════════════════════════════════ */
 const projectsContainer = $('#projects-container');
-const CATEGORY_LABELS = { frontend: 'Frontend', fullstack: 'Full-Stack', php: 'PHP / MySQL' };
+const CATEGORY_LABELS = { mobile: 'Mobil', web: 'Web', ai: 'Yapay Zekâ & Veri', game: 'Oyun', security: 'Güvenlik', frontend: 'Frontend', fullstack: 'Full-Stack', php: 'PHP / MySQL' };
 
 async function loadProjects(filter = 'all') {
   projectsContainer.innerHTML = '<div class="loading-spinner"><div class="spinner"></div><p>Projeler yükleniyor…</p></div>';
@@ -123,6 +123,24 @@ async function loadProjects(filter = 'all') {
 function visualFor(p) {
   const t = String(p.title || '').toLocaleLowerCase('tr-TR');
   const has = (...k) => k.some(w => t.includes(w));
+  const tbl = (head, rows) => `<div class="tbl"><div class="r h">${head.map(h => `<span>${h}</span>`).join('')}</div>${rows.map(r => `<div class="r"><span>${r[0]}</span><span class="c2">${r[1]}</span><span class="st ${r[3] || 'ok'}">${r[2]}</span></div>`).join('')}</div>`;
+  if (has('eventas')) {
+    return { bg: '#ffe9dc', html: tbl(['Vardiya', 'Saat', 'Durum'], [['Fuar · Hostes', '09:00', 'Girişte'], ['Kongre · Garson', '12:30', 'Atandı', 'dr'], ['Gala · Karşılama', '19:00', 'Atandı', 'dr']]) };
+  }
+  if (has('berber')) {
+    return { bg: '#e3f7e9', html: tbl(['Saat', 'Hizmet', 'Durum'], [['10:00', 'Saç kesimi', 'Onaylı'], ['10:45', 'Sakal', 'Bekliyor', 'dr'], ['11:30', 'Saç + sakal', 'Onaylı']]) };
+  }
+  if (has('duygu')) {
+    return { bg: '#f1e9ff', html: tbl(['Model', 'Macro-F1', ''], [['Naive Bayes', '0.862', 'TF-IDF', 'dr'], ['Logistic Reg.', '0.900', 'TF-IDF', 'dr'], ['Linear SVM', '0.902', 'En iyi']]) };
+  }
+  if (has('trade', 'kripto')) {
+    return { bg: '#eaf9c4', html: tbl(['Backtest', 'Değer', ''], [['Getiri', '+12,5%', '1 yıl'], ['Maks. düşüş', '−3,3%', 'Düşük'], ['Kazanma oranı', '76%', '74 işlem', 'dr']]) };
+  }
+  if (has('göç', 'goc', 'mitm', 'spoiler', 'kapıcı', 'saniye')) {
+    const palette = { 'göç': '#fff4cf', mitm: '#dff1ff', spoiler: '#f1e9ff', 'kapıcı': '#ffe7d6', saniye: '#e6ecff' };
+    const key = Object.keys(palette).find(k => t.includes(k)) || 'göç';
+    return { bg: palette[key], html: `<div class="v-generic">${escHtml(p.emoji || '🖥️')}</div>` };
+  }
   if (has('bookify', 'rezervasyon')) {
     const days = Array.from({ length: 21 }, (_, i) => i + 2)
       .map(d => `<span class="${d === 8 ? 'on' : [5, 11, 14].includes(d) ? 'bk' : ''}">${d}</span>`).join('');
@@ -180,25 +198,29 @@ function renderProjects(projects) {
 }
 
 function demoProjects(filter) {
+  // Veritabanı yokken gösterilen kısa liste (asıl liste: includes/projects_data.php)
   const all = [
-    { title: 'Portfolyo Web Sitesi', category: 'fullstack', tags: 'PHP, MySQL, JS, CSS', emoji: '💼', demo_url: '#', github_url: 'https://github.com/egekavlak',
-      description: 'Şu an baktığın site. İçerik veritabanından AJAX ile geliyor, admin panelinden yönetiliyor.',
-      bullets: ['Projeler ve mesajlar MySQL\'de, Fetch API ile yükleniyor', 'Admin paneli: proje ekle/sil, mesajları oku, CV\'yi düzenle', 'PDO prepared statements, password_hash, session koruması'] },
-    { title: 'Bookify', category: 'php', tags: 'MySQL, SQL', emoji: '📅', demo_url: '#', github_url: '#',
-      description: 'MySQL tabanlı çevrimiçi rezervasyon sistemi. Mimariyi planlayıp dokümantasyonunu hazırladım.',
-      bullets: ['Tablo şeması ve ilişkileri tasarladım', 'CREATE, INSERT, UPDATE ve SELECT sorgularını yazdım', 'Sistem mimarisi ve proje dokümantasyonu'] },
-    { title: 'Online Araçlar', category: 'frontend', tags: 'JavaScript, Fetch API', emoji: '🧰', demo_url: 'araclar.html', github_url: '#',
-      description: 'Gündelik işler için tarayıcıda çalışan küçük araçlar. Kurulum yok, hesap yok.',
-      bullets: ['QR kod üretici ve döviz çevirici', 'Birim çevirici ve Pomodoro zamanlayıcı', 'PDF birleştirme ve dosya dönüştürme'] },
-    { title: 'Java GUI & JavaFX', category: 'frontend', tags: 'Java, JavaFX, Swing', emoji: '☕', demo_url: '#', github_url: '#',
-      description: 'Java Swing ve JavaFX ile temel arayüz uygulamaları.',
-      bullets: ['Scene Builder ve FXML ile ekran tasarımı', 'Event handling ve kullanıcı etkileşimleri', 'Form yapıları ve hesaplama ekranları'] },
-    { title: 'Yönetim Paneli', category: 'php', tags: 'PHP, PDO, MySQL', emoji: '🔐', demo_url: '#', github_url: '#',
-      description: 'Session ve PDO ile güvenli giriş, CRUD işlemleri ve yetki kontrolü.',
-      bullets: ['password_hash (BCRYPT) ile şifre saklama', 'session_regenerate_id ile oturum güvenliği', 'htmlspecialchars ile XSS koruması'] },
-    { title: 'Hava Durumu Widget\'ı', category: 'frontend', tags: 'JavaScript, Fetch API', emoji: '🌤️', demo_url: '#hero', github_url: '#',
-      description: 'Konuma göre anlık hava ve tahmin gösteren, iOS\'tan ilham alan widget.',
-      bullets: ['Tarayıcı konumu ile şehir tespiti', 'Open-Meteo API\'sinden Fetch ile veri', 'Gökyüzüne göre değişen arka plan'] },
+    { title: 'eventAS', category: 'mobile', tags: 'React Native, Expo, TypeScript, Firebase', emoji: '🎪', demo_url: 'https://eventastr.com', github_url: '',
+      description: 'Etkinliklerde part-time çalışan personel ile organizasyon firmalarını buluşturan platform. iOS ve Android uygulaması, web paneli ve tanıtım sitesiyle yayında.',
+      bullets: ['Çalışan, yönetici ve müşteri rolleri; vardiya atama, QR ile yoklama, kazanç takibi', 'Birebir ve grup mesajlaşma; Agora ile sesli arama', 'Tanıtım sitesi, yönetim paneli ve 81 il için SEO sayfaları'] },
+    { title: 'Berberim', category: 'mobile', tags: 'React Native, Expo, TypeScript, Firebase', emoji: '💈', demo_url: '', github_url: '',
+      description: 'Harita üzerinden berber bulup randevu alınan, çok dükkanlı randevu uygulaması.',
+      bullets: ['Müşteri, berber ve dükkan sahibi için ayrı arayüzler', 'Çifte rezervasyon Firestore kurallarıyla sunucuda engelleniyor'] },
+    { title: 'Bitirme Projesi: Şifreli Haberleşmeye MITM Saldırısı', category: 'security', tags: 'Python, Scapy, PyCryptodome, NetfilterQueue', emoji: '🛡️', demo_url: '', github_url: '',
+      description: 'Zayıf paroladan türetilmiş AES anahtarıyla haberleşen iki cihaz arasına girip mesajları çözen, değiştiren ve tekrar şifreleyen saldırı senaryosu.',
+      bullets: ['ARP spoofing ve NetfilterQueue ile paketleri yolda yakalama', 'Sözlük saldırısıyla anahtarı bulma, içeriği değiştirip yeniden şifreleme'] },
+    { title: 'IMDB Yorumlarında Spoiler Tespiti', category: 'ai', tags: 'Python, PyTorch, Gensim', emoji: '🎬', demo_url: '', github_url: 'https://github.com/egekavlak/nlp_project',
+      description: 'Spoiler varlığını ve 1–10 puanı aynı anda tahmin eden çok görevli derin öğrenme çalışması.',
+      bullets: ['MLP, BiLSTM, BiLSTM + Attention ve sıfırdan Transformer', 'Word2Vec ve GloVe karşılaştırması'] },
+    { title: 'Kripto Trade Botu', category: 'ai', tags: 'Python, ccxt, Pandas, Docker', emoji: '📈', demo_url: '', github_url: '',
+      description: 'Binance spot piyasasında 7/24 çalışan, kuralları backtest ile seçilmiş dip alımı botu.',
+      bullets: ['Backtest (30 coin, 1 yıl): +%12,5, maks. düşüş −%3,3'] },
+    { title: 'Kapıcı', category: 'game', tags: 'Unity 6, C#', emoji: '🗝️', demo_url: '', github_url: '',
+      description: 'İstanbul\'da eski bir apartmanın kapıcısı olarak sakinlerin sırlarını ipuçlarından çözdüğün dedektif oyunu. Geliştirme aşamasında.',
+      bullets: [] },
+    { title: 'Portfolyo Web Sitesi', category: 'web', tags: 'PHP, SQLite, JavaScript, CSS', emoji: '💼', demo_url: '', github_url: 'https://github.com/egekavlak/portfolio',
+      description: 'Şu an baktığın site: admin paneli, blog, CV maker ve 57 ücretsiz online araç.',
+      bullets: [] },
   ];
   return filter === 'all' ? all : all.filter(p => p.category === filter);
 }
@@ -289,35 +311,44 @@ requestFrame();
 /* ══════════════════════════════════════════════
    6. ARAÇ ÇANTASI — her teknolojinin kullanıldığı yerler
 ══════════════════════════════════════════════ */
-const PROJECT_NAMES = { portfolyo: 'Portfolyo', bookify: 'Bookify', araclar: 'Online Araçlar', javafx: 'Java GUI', panel: 'Yönetim Paneli', hava: 'Hava Widget\'ı', okul: 'Okul dersleri' };
+const PROJECT_NAMES = { eventas: 'eventAS', berberim: 'Berberim', mitm: 'Bitirme projesi', spoiler: 'Spoiler tespiti', duygu: 'Duygu analizi', trade: 'Trade botu', kapici: 'Kapıcı', oyun10: '10 Saniye', hava: 'Hava harmanlayıcı', indirim: 'İndirim', personel: 'Personel kataloğu', goc: 'Haber göç aracı', myorder: 'MyOrder', notanaliz: 'Not analizi', portfolyo: 'Portfolyo' };
 const KIT = [
-  { n: 'PHP',            c: 'Backend',    ic: 'fa-brands fa-php',            col: '#777bb3', bg: 'rgba(119,123,179,.14)', lv: 4, p: ['portfolyo', 'panel'],
-    d: 'Admin paneli, AJAX uç noktaları, CV kaydı. Session, PDO ve password_hash ile güvenli giriş.',
-    en: 'Admin panel, AJAX endpoints, CV storage. Secure login with sessions, PDO and password_hash.' },
-  { n: 'MySQL',          c: 'Veritabanı', ic: 'fa-solid fa-database',        col: '#00758f', bg: 'rgba(0,117,143,.12)',   lv: 4, p: ['portfolyo', 'bookify', 'panel'],
-    d: 'Projeler, mesajlar ve CV verisi için ilişkisel şema. Bookify\'ın tüm rezervasyon altyapısı.',
-    en: 'Relational schema for projects, messages and CV data. The whole booking backend of Bookify.' },
-  { n: 'JavaScript',     c: 'Frontend',   ic: 'fa-brands fa-js',             col: '#c99a00', bg: 'rgba(240,196,25,.16)',  lv: 4, p: ['portfolyo', 'araclar', 'hava'],
-    d: 'Fetch API ile AJAX, form doğrulama, kaydırma efektleri, saat ve hava widget\'ı, tüm online araçlar.',
-    en: 'AJAX with the Fetch API, form validation, scroll effects, the clock & weather widget and every online tool.' },
-  { n: 'HTML5',          c: 'Frontend',   ic: 'fa-brands fa-html5',          col: '#e44d26', bg: 'rgba(228,77,38,.12)',   lv: 5, p: ['portfolyo', 'araclar', 'panel', 'hava'],
-    d: 'Semantik yapı, erişilebilir formlar ve her projenin arayüz iskeleti.',
-    en: 'Semantic structure, accessible forms and the skeleton of every project.' },
-  { n: 'CSS3',           c: 'Frontend',   ic: 'fa-brands fa-css3-alt',       col: '#2965f1', bg: 'rgba(41,101,241,.12)',  lv: 5, p: ['portfolyo', 'araclar', 'panel', 'hava'],
-    d: 'Grid ve Flexbox ile bento düzenler, değişkenlerle açık/koyu tema, responsive tasarım.',
-    en: 'Bento layouts with Grid and Flexbox, light/dark themes with variables, responsive design.' },
-  { n: 'SQL',            c: 'Veritabanı', ic: 'fa-solid fa-table',           col: '#0e7c5a', bg: 'rgba(14,124,90,.12)',   lv: 3, p: ['bookify', 'portfolyo', 'panel'],
-    d: 'CREATE, INSERT, UPDATE, SELECT; prepared statements ile güvenli sorgular.',
-    en: 'CREATE, INSERT, UPDATE, SELECT; safe queries with prepared statements.' },
-  { n: 'Java',           c: 'Masaüstü',   ic: 'fa-brands fa-java',           col: '#e76f00', bg: 'rgba(231,111,0,.12)',   lv: 3, p: ['javafx', 'okul'],
-    d: 'Nesne yönelimli programlama, veri yapıları ve algoritma dersleri; masaüstü uygulamalar.',
-    en: 'Object-oriented programming, data structures and algorithms courses; desktop apps.' },
-  { n: 'JavaFX & Swing', c: 'Masaüstü',   ic: 'fa-solid fa-window-maximize', col: '#3d8bd4', bg: 'rgba(61,139,212,.12)',  lv: 2, p: ['javafx'],
-    d: 'Scene Builder ve FXML ile ekranlar, event handling, form ve hesaplama arayüzleri.',
-    en: 'Screens with Scene Builder and FXML, event handling, forms and calculators.' },
-  { n: 'Git & GitHub',   c: 'Araç',       ic: 'fa-brands fa-git-alt',        col: '#f05033', bg: 'rgba(240,80,51,.12)',   lv: 3, p: ['portfolyo', 'bookify', 'araclar', 'javafx', 'panel', 'hava'],
-    d: 'Tüm projelerde sürüm kontrolü; kodlar GitHub\'da: egekavlak.',
-    en: 'Version control in every project; code lives on GitHub: egekavlak.' },
+  { n: 'React Native & Expo', c: 'Mobil',      ic: 'fa-brands fa-react',          col: '#0a7ea4', bg: 'rgba(97,218,251,.18)',  lv: 5, p: ['eventas', 'berberim', 'indirim', 'personel', 'hava'],
+    d: 'Tek kod tabanından iOS ve Android: Expo Router, development build\'ler, EAS ile yayın, CallKit ve push gibi native modüller.',
+    en: 'iOS and Android from one codebase: Expo Router, development builds, EAS releases, native modules like CallKit and push.' },
+  { n: 'TypeScript',          c: 'Dil',        ic: 'fa-solid fa-code',            col: '#3178c6', bg: 'rgba(49,120,198,.12)',  lv: 5, p: ['eventas', 'berberim', 'indirim', 'personel'],
+    d: 'Mobil uygulamaların ve Cloud Functions\'ın tamamı; paylaşılan tipler, sıkı derleme ayarları.',
+    en: 'All of the mobile apps and Cloud Functions; shared types and strict compiler settings.' },
+  { n: 'Firebase',            c: 'Backend',    ic: 'fa-solid fa-fire',            col: '#e8780c', bg: 'rgba(255,160,0,.14)',   lv: 4, p: ['eventas', 'berberim'],
+    d: 'Auth, Firestore, Storage ve Cloud Functions. Çifte rezervasyon ve yetki kontrolünü güvenlik kurallarıyla sunucuda çözdüm.',
+    en: 'Auth, Firestore, Storage and Cloud Functions. Double bookings and permissions are enforced server-side with security rules.' },
+  { n: 'Supabase & PostgreSQL', c: 'Veritabanı', ic: 'fa-solid fa-database',      col: '#249361', bg: 'rgba(62,207,142,.14)',  lv: 3, p: ['indirim', 'personel', 'myorder'],
+    d: 'SQL migration\'ları, Row Level Security ile erişim kuralları, fotoğraf deposu ve fiyat geçmişi tabloları.',
+    en: 'SQL migrations, Row Level Security policies, photo storage and price-history tables.' },
+  { n: 'Python',              c: 'Veri & YZ',  ic: 'fa-brands fa-python',         col: '#3572a5', bg: 'rgba(53,114,165,.12)',  lv: 4, p: ['mitm', 'spoiler', 'duygu', 'trade', 'notanaliz'],
+    d: 'Bitirme projesindeki ağ saldırısı araçları, NLP modelleri, trade botu ve masaüstü analiz uygulaması.',
+    en: 'The network attack tools of my graduation project, NLP models, a trading bot and a desktop analysis app.' },
+  { n: 'PyTorch & scikit-learn', c: 'Yapay zekâ', ic: 'fa-solid fa-brain',        col: '#d24a2c', bg: 'rgba(238,76,44,.12)',   lv: 3, p: ['spoiler', 'duygu'],
+    d: 'BiLSTM, attention ve sıfırdan Transformer; TF-IDF ile klasik sınıflandırıcılar, Word2Vec ve GloVe gömmeleri.',
+    en: 'BiLSTM, attention and a from-scratch Transformer; TF-IDF with classic classifiers, Word2Vec and GloVe embeddings.' },
+  { n: 'Ağ güvenliği',        c: 'Güvenlik',   ic: 'fa-solid fa-user-shield',     col: '#4b5563', bg: 'rgba(75,85,99,.12)',    lv: 2, p: ['mitm'],
+    d: 'Scapy ile ARP spoofing, iptables + NetfilterQueue ile paket yakalama, AES ve anahtar türetme zafiyetleri, Kali Linux.',
+    en: 'ARP spoofing with Scapy, packet interception with iptables + NetfilterQueue, AES and key-derivation weaknesses, Kali Linux.' },
+  { n: 'JavaScript & Node.js', c: 'Web',       ic: 'fa-brands fa-js',             col: '#c99a00', bg: 'rgba(240,196,25,.16)',  lv: 4, p: ['portfolyo', 'hava', 'oyun10'],
+    d: 'Bu sitedeki 57 araç, bağımlılıksız Node.js hava servisi ve Canvas ile yazdığım tarayıcı oyunu.',
+    en: 'The 57 tools on this site, a dependency-free Node.js weather service and a Canvas browser game.' },
+  { n: 'PHP, SQL & HTML/CSS', c: 'Web',        ic: 'fa-brands fa-php',            col: '#777bb3', bg: 'rgba(119,123,179,.14)', lv: 3, p: ['portfolyo'],
+    d: 'Bu sitenin admin paneli, blog ve CV maker\'ı; PDO, oturum güvenliği, SQLite / MySQL, responsive arayüz.',
+    en: 'This site\'s admin panel, blog and CV maker; PDO, session security, SQLite / MySQL and a responsive UI.' },
+  { n: 'C# & Unity',          c: 'Oyun / .NET', ic: 'fa-brands fa-unity',         col: '#222222', bg: 'rgba(34,34,34,.08)',    lv: 3, p: ['kapici', 'goc'],
+    d: 'Unity 6 ile 3D dedektif oyunu; .NET ve Selenium ile web sitesi içerik göç aracı.',
+    en: 'A 3D detective game in Unity 6; a website content-migration tool with .NET and Selenium.' },
+  { n: 'Flutter & Dart',      c: 'Mobil',      ic: 'fa-solid fa-mobile-screen',   col: '#0468d7', bg: 'rgba(4,104,215,.10)',   lv: 2, p: ['myorder'],
+    d: 'Restoran sipariş uygulaması; özellik bazlı klasör yapısı, Supabase entegrasyonu.',
+    en: 'A restaurant ordering app; feature-first folder structure and Supabase integration.' },
+  { n: 'Git, GitHub & Docker', c: 'Araç',      ic: 'fa-brands fa-git-alt',        col: '#f05033', bg: 'rgba(240,80,51,.12)',   lv: 4, p: ['eventas', 'berberim', 'indirim', 'trade', 'spoiler', 'portfolyo'],
+    d: 'Tüm projelerde sürüm kontrolü, GitHub Actions ile zamanlanmış işler, trade botu Docker ile sunucuda.',
+    en: 'Version control everywhere, scheduled jobs with GitHub Actions, the trading bot runs in Docker on a server.' },
 ];
 const kitEl = $('#kit');
 if (kitEl) {
@@ -325,10 +356,10 @@ if (kitEl) {
     <article class="card tool" data-p="${t.p.join(' ')}">
       <div class="hd"><span class="ic" style="background:${t.bg};color:${t.col}"><i class="${t.ic}"></i></span>
         <div><b>${t.n}</b><small>${t.c}</small></div>
-        <span class="cnt">${t.p.filter(x => x !== 'okul').length} ${T('projede')}</span></div>
+        <span class="cnt">${t.p.length} ${T('projede')}</span></div>
       <div class="meter" role="img" aria-label="${T('Kullanım sıklığı')} ${t.lv}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= t.lv ? 'f' : ''}"></i>`).join('')}</div>
       <p>${LANG === 'en' && t.en ? t.en : t.d}</p>
-      <div class="where"><span class="lab">${T('Kullandığım yerler')}</span>${t.p.map(k => `<a href="${k === 'araclar' ? 'araclar.html' : '#projects'}">${PROJECT_NAMES[k]}</a>`).join('')}</div>
+      <div class="where"><span class="lab">${T('Kullandığım yerler')}</span>${t.p.map(k => `<a href="#projects">${T(PROJECT_NAMES[k])}</a>`).join('')}</div>
     </article>`).join('');
 
   $$('#kit-filter button').forEach(b => b.addEventListener('click', () => {

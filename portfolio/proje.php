@@ -28,7 +28,7 @@ trackEvent('project_view', $p['slug']);
 $images  = projectImages($db, (int)$p['id']);
 $bullets = splitBullets($p['bullets'] ?? '');
 $tags    = array_filter(array_map('trim', explode(',', (string)$p['tags'])));
-$cats    = ['frontend' => 'Frontend', 'fullstack' => 'Full-Stack', 'php' => 'PHP / MySQL'];
+$cats    = PROJECT_CATEGORIES;
 
 // Önceki / sonraki (ana sayfadaki sıraya göre)
 $all = $db->query('SELECT slug, title FROM projects WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC')->fetchAll();
@@ -49,7 +49,7 @@ pageStart([
 
 <section class="p-hero">
   <div class="card info">
-    <div class="meta"><span class="chip"><?= e($cats[$p['category']] ?? $p['category']) ?></span><span class="chip mono"><?= e(date('Y', strtotime($p['created_at']))) ?></span></div>
+    <div class="meta"><span class="chip"><?= e(t($cats[$p['category']] ?? $p['category'])) ?></span><span class="chip mono"><?= e(date('Y', strtotime($p['created_at']))) ?></span></div>
     <h1><?= e($p['title']) ?></h1>
     <p class="lead"><?= e($p['description']) ?></p>
     <div class="stk"><?php foreach ($tags as $t): ?><span><?= e($t) ?></span><?php endforeach; ?></div>

@@ -14,7 +14,7 @@ try {
     ensureSchema($db);
 
     $category = isset($_GET['category']) ? trim($_GET['category']) : 'all';
-    if (!in_array($category, ['all', 'frontend', 'fullstack', 'php'], true)) {
+    if (!($category === 'all' || isset(PROJECT_CATEGORIES[$category]))) {
         $category = 'all';
     }
 

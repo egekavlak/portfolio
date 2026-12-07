@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 const state = JSON.parse($('#boot').textContent);
 state.projects.forEach(p => { p.is_active = +p.is_active; p.sort_order = +p.sort_order; p.images ||= []; });
-const CAT = { frontend: 'Frontend', fullstack: 'Full-Stack', php: 'PHP / MySQL' };
+const CAT = { mobile: 'Mobil', web: 'Web', ai: 'Yapay Zekâ & Veri', game: 'Oyun', security: 'Güvenlik', frontend: 'Frontend', fullstack: 'Full-Stack', php: 'PHP / MySQL' };
 
 /* ── Yardımcılar ── */
 async function api(endpoint, body) {
@@ -190,7 +190,7 @@ function openProject(p = null) {
   f.sort_order.value = p ? p.sort_order : (Math.max(0, ...state.projects.map(x => x.sort_order)) + 1);
   f.description.value = p?.description || '';
   f.bullets.value = p?.bullets || '';
-  f.category.value = p?.category || 'frontend';
+  f.category.value = p?.category || 'web';
   f.tags.value = p?.tags || '';
   f.demo_url.value = p?.demo_url || '';
   f.github_url.value = p?.github_url || '';

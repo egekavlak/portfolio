@@ -394,7 +394,7 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
       </div>
       <div class="field"><label for="pf-slug">Adres</label><input id="pf-slug" name="slug" placeholder="otomatik: başlıktan üretilir"><small id="pf-slug-hint">proje.php?slug=…</small></div>
       <div class="grid2">
-        <div class="field"><label for="pf-cat">Kategori</label><select id="pf-cat" name="category"><option value="frontend">Frontend</option><option value="fullstack">Full-Stack</option><option value="php">PHP / MySQL</option></select></div>
+        <div class="field"><label for="pf-cat">Kategori</label><select id="pf-cat" name="category"><?php foreach (PROJECT_CATEGORIES as $k => $v): ?><option value="<?= $k ?>"><?= e($v) ?></option><?php endforeach; ?></select></div>
         <div class="field"><label for="pf-tags">Etiketler · virgülle</label><input id="pf-tags" name="tags" placeholder="PHP, MySQL, JS"></div>
         <div class="field"><label for="pf-demo">Demo bağlantısı</label><input id="pf-demo" name="demo_url" placeholder="https://… veya araclar.html"></div>
         <div class="field"><label for="pf-gh">GitHub bağlantısı</label><input id="pf-gh" name="github_url" placeholder="https://github.com/…"></div>

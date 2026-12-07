@@ -91,7 +91,7 @@ function sqliteInstall(PDO $db, bool $seed): void {
           title       TEXT    NOT NULL,
           description TEXT    NOT NULL,
           bullets     TEXT    NULL,
-          category    TEXT    NOT NULL DEFAULT 'frontend' CHECK (category IN ('frontend','fullstack','php')),
+          category    TEXT    NOT NULL DEFAULT 'web',
           tags        TEXT    NOT NULL DEFAULT '',
           emoji       TEXT    NOT NULL DEFAULT '🖥️',
           demo_url    TEXT    NOT NULL DEFAULT '',
@@ -130,34 +130,11 @@ function sqliteInstall(PDO $db, bool $seed): void {
     $db->prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)')
        ->execute(['admin', password_hash('password', PASSWORD_BCRYPT)]);
 
-    $projects = [
-        ['Portfolyo Web Sitesi', 'Şu an baktığın site. İçerik veritabanından AJAX ile geliyor, admin panelinden yönetiliyor.',
-         "Projeler ve mesajlar veritabanında, Fetch API ile yükleniyor\nAdmin paneli: proje ekle/düzenle, mesajları oku, CV'yi düzenle\nPDO prepared statements, password_hash, session koruması",
-         'fullstack', 'PHP, MySQL, JS, CSS', '💼', '', 'https://github.com/egekavlak'],
-        ['Bookify', 'MySQL tabanlı çevrimiçi rezervasyon sistemi. Mimariyi planlayıp dokümantasyonunu hazırladım.',
-         "Tablo şeması ve ilişkileri tasarladım\nCREATE, INSERT, UPDATE ve SELECT sorgularını yazdım\nSistem mimarisi ve proje dokümantasyonu",
-         'php', 'MySQL, SQL', '📅', '', ''],
-        ['Online Araçlar', 'Gündelik işler için tarayıcıda çalışan küçük araçlar. Kurulum yok, hesap yok.',
-         "QR kod üretici ve döviz çevirici\nBirim çevirici ve Pomodoro zamanlayıcı\nPDF birleştirme ve görsel dönüştürme",
-         'frontend', 'JavaScript, Fetch API', '🧰', 'araclar.html', ''],
-        ['Java GUI & JavaFX', 'Java Swing ve JavaFX ile temel arayüz uygulamaları.',
-         "Scene Builder ve FXML ile ekran tasarımı\nEvent handling ve kullanıcı etkileşimleri\nForm yapıları ve hesaplama ekranları",
-         'frontend', 'Java, JavaFX, Swing', '☕', '', ''],
-        ['Yönetim Paneli', 'Session ve PDO ile güvenli giriş, CRUD işlemleri ve yetki kontrolü.',
-         "password_hash (BCRYPT) ile şifre saklama\nsession_regenerate_id ile oturum güvenliği\nhtmlspecialchars ile XSS koruması",
-         'php', 'PHP, PDO, SQL', '🔐', '', ''],
-        ['Hava Durumu Widget\'ı', 'Konuma göre anlık hava ve tahmin gösteren, iOS\'tan ilham alan widget.',
-         "Tarayıcı konumu ile şehir tespiti\nOpen-Meteo API'sinden Fetch ile veri\nGökyüzüne göre değişen arka plan",
-         'frontend', 'JavaScript, Fetch API', '🌤️', '#hero', ''],
-    ];
-    $stmt = $db->prepare('INSERT INTO projects (title, description, bullets, category, tags, emoji, demo_url, github_url, is_active, sort_order, created_at)
-                          VALUES (?,?,?,?,?,?,?,?,1,?,?)');
-    foreach ($projects as $i => $p) {
-        $stmt->execute([...$p, $i + 1, dbNow()]);
-    }
+    // Projeler: schema.php'deki içerik göçü ekler (includes/projects_data.php)
 }
 
 require_once __DIR__ . '/schema.php';
+require_once __DIR__ . '/projects_data.php';
 
 // JSON çıktı için yardımcı
 function jsonResponse(bool $success, $data = null, string $message = ''): void {

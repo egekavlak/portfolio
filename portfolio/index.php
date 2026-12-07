@@ -13,8 +13,10 @@ $db = tryDB();
 $posts = $certs = $refs = $notes = [];
 $noteCount = 0;
 $toolUses = 0;
+$projectCount = 15;
 if ($db) {
     try {
+        $projectCount = (int)$db->query('SELECT COUNT(*) FROM projects WHERE is_active = 1')->fetchColumn() ?: $projectCount;
         $posts = $db->query('SELECT title, slug, excerpt, content, created_at FROM posts WHERE is_published = 1 ORDER BY created_at DESC LIMIT 3')->fetchAll();
         $certs = $db->query('SELECT title, issuer, issued_on, url FROM certificates ORDER BY sort_order ASC, issued_on DESC')->fetchAll();
         $refs  = $db->query('SELECT name, role, quote FROM testimonials WHERE is_active = 1 ORDER BY sort_order ASC, id DESC')->fetchAll();
@@ -33,7 +35,7 @@ $photo    = setting('profile_photo', '');
 if ($photo !== '' && !is_file(__DIR__ . '/' . $photo)) $photo = '';
 $photo    = webpVariant($photo);   // varsa küçültülmüş WebP sürümü
 $photoPos = ['top' => '50% 18%', 'center' => '50% 50%', 'bottom' => '50% 82%'][setting('profile_pos', 'center')] ?? '50% 50%';
-$desc    = t('Ege Kavlak — Haliç Üniversitesi Yazılım Mühendisliği öğrencisi. PHP, MySQL ve JavaScript ile web uygulamaları.');
+$desc    = t('Ege Kavlak — Haliç Üniversitesi Yazılım Mühendisliği öğrencisi. React Native ile mobil uygulamalar, Python ile yapay zekâ ve güvenlik projeleri, web uygulamaları.');
 $canon   = siteUrl($L === 'en' ? '?lang=en' : '');
 $other   = $L === 'en' ? 'tr' : 'en';
 $minutes = fn($text) => max(1, (int)round(count(preg_split('/\s+/', trim(strip_tags($text)))) / 200));
@@ -92,9 +94,9 @@ trackEvent('pageview', 'home');
   <section id="hero" class="bento" aria-label="Ege Kavlak">
     <div class="card intro">
       <span class="chip" style="align-self:flex-start"><span class="dot"></span><?= te('Yeni projelere açığım') ?></span>
-      <h1><?= te('Merhaba, ben Ege.') ?><br><span class="serif"><?= te('Web\'i uçtan uca') ?></span> <?= te('kuruyorum.') ?></h1>
+      <h1><?= te('Merhaba, ben Ege.') ?><br><span class="serif"><?= te('Fikirleri') ?></span> <?= te('ürüne dönüştürüyorum.') ?></h1>
       <div class="intro-foot">
-        <p><?= te('Haliç Üniversitesi Yazılım Mühendisliği öğrencisiyim. PHP, MySQL ve JavaScript ile hızlı ve güvenli web uygulamaları geliştiriyorum.') ?></p>
+        <p><?= te('Haliç Üniversitesi Yazılım Mühendisliği son sınıf öğrencisiyim. React Native ile mobil uygulamalar, Python ile yapay zekâ ve güvenlik projeleri, PHP ve JavaScript ile web geliştiriyorum.') ?></p>
         <a href="#projects" class="btn"><?= te('Projelerimi gör') ?></a>
       </div>
     </div>
@@ -132,8 +134,8 @@ trackEvent('pageview', 'home');
 
     <div class="card stats" id="hero-stats">
       <span class="lab"><?= te('Kısaca') ?></span>
-      <div><b data-count="6">6</b><span><?= te('Proje') ?></span></div>
-      <div><b data-count="9">9</b><span><?= te('Teknoloji') ?></span></div>
+      <div><b data-count="<?= $projectCount ?>"><?= $projectCount ?></b><span><?= te('Proje') ?></span></div>
+      <div><b data-count="1">1</b><span><?= te('Canlı ürün') ?></span></div>
       <div><b data-count="3">3</b><span><?= te('Dil') ?></span></div>
     </div>
 
@@ -179,10 +181,10 @@ trackEvent('pageview', 'home');
 <!-- ══════════════════ KAYAN ŞERİTLER ══════════════════ -->
 <div class="bands" aria-hidden="true">
   <div class="band band-back"><div class="track" data-dir="1">
-    <?php for ($i = 0; $i < 2; $i++): ?><span><?= te('Web Tasarım') ?></span><b>✦</b><span class="s">Backend</span><b>✦</b><span>Responsive</span><b>✦</b><span class="s"><?= te('Veritabanı') ?></span><b>✦</b><span>UI / UX</span><b>✦</b><span class="s"><?= te('Online Araçlar') ?></span><b>✦</b><?php endfor; ?>
+    <?php for ($i = 0; $i < 2; $i++): ?><span><?= te('Mobil Uygulama') ?></span><b>✦</b><span class="s">Backend</span><b>✦</b><span><?= te('Yapay Zekâ') ?></span><b>✦</b><span class="s"><?= te('Siber Güvenlik') ?></span><b>✦</b><span><?= te('Oyun') ?></span><b>✦</b><span class="s"><?= te('Online Araçlar') ?></span><b>✦</b><?php endfor; ?>
   </div></div>
   <div class="band band-front"><div class="track" data-dir="-1">
-    <?php for ($i = 0; $i < 2; $i++): ?><span>Full-Stack</span><b>✦</b><span class="s">PHP</span><b>✦</b><span>JavaScript</span><b>✦</b><span class="s">MySQL</span><b>✦</b><span>CV Maker</span><b>✦</b><span class="s">HTML &amp; CSS</span><b>✦</b><?php endfor; ?>
+    <?php for ($i = 0; $i < 2; $i++): ?><span>React Native</span><b>✦</b><span class="s">TypeScript</span><b>✦</b><span>Firebase</span><b>✦</b><span class="s">Python</span><b>✦</b><span>PyTorch</span><b>✦</b><span class="s">Unity</span><b>✦</b><span>PHP</span><b>✦</b><?php endfor; ?>
   </div></div>
 </div>
 
@@ -191,12 +193,13 @@ trackEvent('pageview', 'home');
   <!-- ══════════════════ HAKKIMDA ══════════════════ -->
   <section id="about">
     <div class="sh"><h2><?= te('Biraz') ?> <span class="serif"><?= te('hakkımda') ?></span></h2></div>
-    <p class="scroll-text" id="scroll-text"><?= t('Merhaba! Ben <strong>Ege Kavlak</strong>, Haliç Üniversitesi\'nde Yazılım Mühendisliği okuyorum. HTML, CSS ve JavaScript\'in yanında <strong>PHP ve MySQL</strong> ile dinamik web uygulamaları geliştiriyorum. Hem ön yüzde hem arka yüzde çalışmak projenin <em>bütününe</em> hâkim olmamı sağlıyor. Hedefim; ölçeklenebilir, güvenli ve kullanıcı dostu ürünler geliştiren bir <strong>Full-Stack Developer</strong> olmak.') ?></p>
+    <p class="scroll-text" id="scroll-text"><?= t('Merhaba! Ben <strong>Ege Kavlak</strong>, Haliç Üniversitesi\'nde Yazılım Mühendisliği son sınıf öğrencisiyim. En büyük projem <strong>eventAS</strong>: etkinlik personeli için vardiya, yoklama ve mesajlaşma sunan; mobil uygulaması, web paneli ve sitesiyle yayında olan bir platform. Bunun yanında <strong>React Native</strong> ile mobil uygulamalar, <strong>Python</strong> ile NLP modelleri ve bir trade botu geliştiriyorum; bitirme projemde şifreli haberleşmeye <em>ortadaki adam</em> saldırısını inceliyorum. Boş zamanlarımda Unity ile bir dedektif oyunu yapıyorum. Hedefim; fikri alıp kullanıcının eline giden <strong>ürüne</strong> kadar götürebilen bir yazılım mühendisi olmak.') ?></p>
     <div class="about-grid">
       <div class="card">
         <span class="lab"><?= te('Yol haritası') ?></span>
         <div class="tl">
           <div><span><b>Haliç Üniversitesi</b><small><?= te('Yazılım Mühendisliği · 2022–') ?></small></span></div>
+          <div><span><b>eventAS</b><small><?= te('Mobil uygulama geliştirme · 2026–') ?></small></span></div>
           <div><span><b><?= te('Work and Travel · ABD') ?></b><small><?= te('Ekip çalışması, operasyon · 2025') ?></small></span></div>
           <div><span><b>Club of Developer</b><small><?= te('Sponsorluk ekibi') ?></small></span></div>
         </div>
@@ -209,8 +212,8 @@ trackEvent('pageview', 'home');
       </div>
       <div class="card interest">
         <span class="lab"><?= te('İlgi alanları') ?></span>
-        <p><?= te('Yazılım geliştirme, veritabanı sistemleri ve') ?> <span class="serif"><?= te('sistem tasarımı') ?></span>.</p>
-        <small><?= te('Veri yapıları · Algoritmalar · OOP') ?></small>
+        <p><?= te('Mobil ürünler, doğal dil işleme ve') ?> <span class="serif"><?= te('siber güvenlik') ?></span>.</p>
+        <small><?= te('Oyun tasarımı · Algoritmik trade · Sistem tasarımı') ?></small>
       </div>
     </div>
   </section>
@@ -221,9 +224,11 @@ trackEvent('pageview', 'home');
     <div class="filter-btns" role="group" aria-label="<?= te('Kategori') ?>">
       <span class="lab"><?= te('Kategori') ?></span>
       <button class="filter-btn active" type="button" data-filter="all"><?= te('Tümü') ?></button>
-      <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
-      <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
-      <button class="filter-btn" type="button" data-filter="php">PHP/MySQL</button>
+      <button class="filter-btn" type="button" data-filter="mobile"><?= te('Mobil') ?></button>
+      <button class="filter-btn" type="button" data-filter="web">Web</button>
+      <button class="filter-btn" type="button" data-filter="ai"><?= te('Yapay Zekâ & Veri') ?></button>
+      <button class="filter-btn" type="button" data-filter="game"><?= te('Oyun') ?></button>
+      <button class="filter-btn" type="button" data-filter="security"><?= te('Güvenlik') ?></button>
     </div>
     <div class="project-stack" id="projects-container">
       <div class="loading-spinner"><div class="spinner"></div><p><?= te('Projeler yükleniyor…') ?></p></div>
@@ -243,12 +248,13 @@ trackEvent('pageview', 'home');
     <div class="pf" role="group" aria-label="<?= te('Projeye göre') ?>" id="kit-filter">
       <span class="lab"><?= te('Projeye göre') ?></span>
       <button type="button" data-p="all" aria-pressed="true"><?= te('Hepsi') ?></button>
+      <button type="button" data-p="eventas" aria-pressed="false">eventAS</button>
+      <button type="button" data-p="berberim" aria-pressed="false">Berberim</button>
+      <button type="button" data-p="mitm" aria-pressed="false"><?= te('Bitirme projesi') ?></button>
+      <button type="button" data-p="spoiler" aria-pressed="false"><?= te('Spoiler tespiti') ?></button>
+      <button type="button" data-p="trade" aria-pressed="false"><?= te('Trade botu') ?></button>
+      <button type="button" data-p="kapici" aria-pressed="false">Kapıcı</button>
       <button type="button" data-p="portfolyo" aria-pressed="false"><?= te('Portfolyo') ?></button>
-      <button type="button" data-p="bookify" aria-pressed="false">Bookify</button>
-      <button type="button" data-p="araclar" aria-pressed="false"><?= te('Online Araçlar') ?></button>
-      <button type="button" data-p="javafx" aria-pressed="false"><?= te('Java GUI') ?></button>
-      <button type="button" data-p="panel" aria-pressed="false"><?= te('Yönetim Paneli') ?></button>
-      <button type="button" data-p="hava" aria-pressed="false"><?= te('Hava Widget\'ı') ?></button>
     </div>
     <div class="kit" id="kit"></div>
     <p class="legend"><?= te('Çubuklar kullanım sıklığını gösterir: kaç projede ve ne kadar düzenli kullandığım.') ?></p>

@@ -25,33 +25,41 @@ function cvDefaults(): array {
         'linkedin' => 'https://linkedin.com/in/ege-kavlak-105b27252',
         'github'   => 'https://github.com/egekavlak',
         'website'  => '',
-        'summary'  => "Haliç Üniversitesi Yazılım Mühendisliği öğrencisi. Yazılım geliştirme, veritabanı sistemleri ve nesne yönelimli programlama alanlarında kendini geliştirmeye odaklanıyor. Java, MySQL ve temel algoritma konularında proje deneyimine sahip. Takım çalışmasına uyumlu, hızlı öğrenen ve problem çözme odaklı.",
+        'summary'  => "Haliç Üniversitesi Yazılım Mühendisliği son sınıf öğrencisi. React Native (Expo) ve Firebase ile uçtan uca mobil ürünler geliştiriyor; eventAS etkinlik personeli platformunu iOS, Android ve web paneliyle yayına aldı. Python ile NLP modelleri, algoritmik trade ve ağ güvenliği projeleri yürütüyor. Fikri ürüne dönüştürmeye odaklı, hızlı öğrenen ve sorumluluk alan bir geliştirici.",
         'education' => "Haliç Üniversitesi | Yazılım Mühendisliği | İstanbul, Türkiye | 2022 – Devam Ediyor",
-        'experience' => "Work and Travel Katılımcısı |  | Amerika Birleşik Devletleri | 2025\n"
+        'experience' => "eventAS | Mobil Uygulama Geliştirici | İstanbul | 2026 – Devam Ediyor\n"
+                      . "Etkinlik personeli için vardiya, QR ile yoklama, kazanç takibi ve mesajlaşma sunan platformu geliştirdi.\n"
+                      . "React Native, TypeScript, Firebase ve Cloud Functions; Agora ile sesli arama, VoIP push.\n"
+                      . "Tanıtım sitesi, yönetim paneli ve SEO açılış sayfalarını hazırladı.\n\n"
+                      . "Work and Travel Katılımcısı |  | Amerika Birleşik Devletleri | 2025\n"
                       . "Uluslararası çalışma ortamında ekip çalışması deneyimi kazandı.\n"
                       . "İngilizce iletişim becerilerini aktif olarak geliştirdi.\n"
                       . "Yoğun tempoda müşteri ve operasyon süreçlerinde görev aldı.",
-        'projects' => "Bookify – Online Rezervasyon Sistemi\n"
-                    . "MySQL tabanlı çevrimiçi rezervasyon sistemi geliştirdi.\n"
-                    . "Veritabanı tablolarını tasarladı ve SQL işlemlerini uyguladı.\n"
-                    . "CREATE, INSERT, UPDATE ve SELECT sorgularını aktif olarak kullandı.\n"
-                    . "Sistem mimarisini planlayıp proje dokümantasyonunu hazırladı.\n\n"
-                    . "Java GUI & JavaFX Uygulamaları\n"
-                    . "Java Swing ve JavaFX kullanarak temel arayüz uygulamaları geliştirdi.\n"
-                    . "Scene Builder, FXML ve event handling yapıları üzerinde çalıştı.\n"
-                    . "Form yapıları, hesaplama ekranları ve kullanıcı etkileşimleri oluşturdu.",
-        'include_site_projects' => true,
-        'skills' => "Programlama Dilleri: Java, SQL, PHP, JavaScript\n"
-                  . "Web: HTML5, CSS3\n"
-                  . "Veritabanı: MySQL\n"
-                  . "Teknolojiler: JavaFX, Swing\n"
-                  . "Konular: Veri Yapıları, Algoritmalar, Nesne Yönelimli Programlama\n"
-                  . "Araçlar: Git, GitHub",
+        'projects' => "Bitirme Projesi – Şifreli Haberleşmeye MITM Saldırısı\n"
+                    . "AES ile şifreli haberleşen iki cihaz arasına ARP spoofing ve NetfilterQueue ile girildi.\n"
+                    . "Sözlük saldırısıyla zayıf anahtar bulunup mesaj içeriği değiştirildi ve yeniden şifrelendi.\n\n"
+                    . "IMDB Yorumlarında Spoiler Tespiti ve Puan Tahmini\n"
+                    . "MLP, BiLSTM, BiLSTM + Attention ve sıfırdan Transformer ile çok görevli model (PyTorch).\n"
+                    . "Word2Vec ve GloVe karşılaştırması, attention ve uzunluk analizleri.\n\n"
+                    . "Türkçe Yorumlarda Duygu Analizi\n"
+                    . "TF-IDF + Linear SVM ile ~25 bin yorumda %92 doğruluk, macro-F1 0,909.\n\n"
+                    . "Berberim – Berber Randevu Uygulaması\n"
+                    . "Harita tabanlı, çok dükkanlı randevu; çifte rezervasyon Firestore kurallarıyla engellendi.\n\n"
+                    . "Kripto Trade Botu\n"
+                    . "RSI, Bollinger ve ATR tabanlı strateji; 1 yıllık backtestte +%12,5, maks. düşüş −%3,3.",
+        'include_site_projects' => false,
+        'skills' => "Diller: TypeScript, JavaScript, Python, C#, PHP, SQL, Dart, Java\n"
+                  . "Mobil: React Native, Expo, Flutter\n"
+                  . "Backend & Veritabanı: Firebase (Firestore, Cloud Functions), Supabase, PostgreSQL, Node.js, MySQL, SQLite\n"
+                  . "Yapay Zekâ & Veri: PyTorch, scikit-learn, Pandas, NLP\n"
+                  . "Güvenlik: Scapy, NetfilterQueue, AES / kriptografi, Kali Linux\n"
+                  . "Oyun: Unity, C#\n"
+                  . "Araçlar: Git, GitHub Actions, Docker, Selenium",
         'activities' => "Club of Developer\n"
                       . "Sponsorluk alanında görev almak üzere kulüp çalışmalarına katılım sağladı.",
         'languages' => "Türkçe: Ana dil\nİngilizce: Orta – İyi Seviye\nAlmanca: Temel Seviye",
         'extra' => "Work and Travel programı kapsamında Amerika’da yaşama ve çalışma deneyimi.\n"
-                 . "Teknoloji, yazılım geliştirme ve sistem tasarımı alanlarına ilgi duyuyor.",
+                 . "Mobil ürünler, doğal dil işleme, siber güvenlik ve oyun geliştirmeye ilgi duyuyor.",
     ];
 }
 

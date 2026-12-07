@@ -28,7 +28,7 @@ $slugIn      = trim((string)($b['slug'] ?? ''));
 if (mb_strlen($title) < 2 || mb_strlen($description) < 5) {
     apiOut(false, 'Başlık (en az 2) ve açıklama (en az 5 karakter) zorunlu.');
 }
-if (!in_array($category, ['frontend', 'fullstack', 'php'], true)) $category = 'frontend';
+if (!isset(PROJECT_CATEGORIES[$category])) $category = 'web';
 foreach (['demo_url' => $demo_url, 'github_url' => $github_url] as $field => $url) {
     // http(s) bağlantısı ya da site içi göreli yol (ör. araclar.html, #hero) kabul edilir
     if ($url !== '' && !preg_match('~^(https?://|[a-z0-9_./#-]+$)~i', $url)) {

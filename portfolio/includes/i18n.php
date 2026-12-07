@@ -52,9 +52,12 @@ const EN = [
     // Hero
     'Yeni projelere açığım' => 'Open to new projects',
     'Merhaba, ben Ege.' => 'Hi, I\'m Ege.',
-    'Web\'i uçtan uca' => 'I build the web', 'kuruyorum.' => 'end to end.',
-    'Haliç Üniversitesi Yazılım Mühendisliği öğrencisiyim. PHP, MySQL ve JavaScript ile hızlı ve güvenli web uygulamaları geliştiriyorum.' =>
-        'I\'m a Software Engineering student at Haliç University, building fast and secure web apps with PHP, MySQL and JavaScript.',
+    'Fikirleri' => 'I turn ideas', 'ürüne dönüştürüyorum.' => 'into products.',
+    'Haliç Üniversitesi Yazılım Mühendisliği son sınıf öğrencisiyim. React Native ile mobil uygulamalar, Python ile yapay zekâ ve güvenlik projeleri, PHP ve JavaScript ile web geliştiriyorum.' =>
+        'I\'m a final-year Software Engineering student at Haliç University. I build mobile apps with React Native, AI and security projects with Python, and the web with PHP and JavaScript.',
+    'Ege Kavlak — Haliç Üniversitesi Yazılım Mühendisliği öğrencisi. React Native ile mobil uygulamalar, Python ile yapay zekâ ve güvenlik projeleri, web uygulamaları.' =>
+        'Ege Kavlak — Software Engineering student at Haliç University. Mobile apps with React Native, AI and security projects with Python, web apps.',
+    'Canlı ürün' => 'Live product',
     'Projelerimi gör' => 'See my work', 'Türkiye · GMT+3' => 'Türkiye · GMT+3', 'Konumumu kullan' => 'Use my location',
     'Yükleniyor…' => 'Loading…', 'Kısaca' => 'At a glance', 'Proje' => 'Projects', 'Teknoloji' => 'Technologies', 'Dil' => 'Languages',
     'Eğitim' => 'Education', 'Yazılım Müh. · 2022–' => 'Software Eng. · 2022–', 'Özgeçmiş' => 'Résumé', 'PDF · 1 sayfa' => 'PDF · 1 page',
@@ -63,22 +66,26 @@ const EN = [
 
     // Şeritler
     'Web Tasarım' => 'Web Design', 'Veritabanı' => 'Database', 'Online Araçlar' => 'Online Tools',
+    'Mobil Uygulama' => 'Mobile Apps', 'Yapay Zekâ' => 'AI', 'Siber Güvenlik' => 'Cybersecurity', 'Oyun' => 'Games',
 
     // Hakkımda
     'Biraz' => 'A bit', 'hakkımda' => 'about me',
-    'Merhaba! Ben <strong>Ege Kavlak</strong>, Haliç Üniversitesi\'nde Yazılım Mühendisliği okuyorum. HTML, CSS ve JavaScript\'in yanında <strong>PHP ve MySQL</strong> ile dinamik web uygulamaları geliştiriyorum. Hem ön yüzde hem arka yüzde çalışmak projenin <em>bütününe</em> hâkim olmamı sağlıyor. Hedefim; ölçeklenebilir, güvenli ve kullanıcı dostu ürünler geliştiren bir <strong>Full-Stack Developer</strong> olmak.' =>
-        'Hi! I\'m <strong>Ege Kavlak</strong>, studying Software Engineering at Haliç University. Alongside HTML, CSS and JavaScript, I build dynamic web apps with <strong>PHP and MySQL</strong>. Working on both the front end and the back end lets me see the <em>whole</em> product. My goal is to become a <strong>Full-Stack Developer</strong> who ships scalable, secure and user-friendly products.',
+    'Merhaba! Ben <strong>Ege Kavlak</strong>, Haliç Üniversitesi\'nde Yazılım Mühendisliği son sınıf öğrencisiyim. En büyük projem <strong>eventAS</strong>: etkinlik personeli için vardiya, yoklama ve mesajlaşma sunan; mobil uygulaması, web paneli ve sitesiyle yayında olan bir platform. Bunun yanında <strong>React Native</strong> ile mobil uygulamalar, <strong>Python</strong> ile NLP modelleri ve bir trade botu geliştiriyorum; bitirme projemde şifreli haberleşmeye <em>ortadaki adam</em> saldırısını inceliyorum. Boş zamanlarımda Unity ile bir dedektif oyunu yapıyorum. Hedefim; fikri alıp kullanıcının eline giden <strong>ürüne</strong> kadar götürebilen bir yazılım mühendisi olmak.' =>
+        'Hi! I\'m <strong>Ege Kavlak</strong>, a final-year Software Engineering student at Haliç University. My biggest project is <strong>eventAS</strong>: a platform for event staff with shifts, attendance and messaging, live with a mobile app, a web panel and a website. I also build mobile apps with <strong>React Native</strong>, NLP models and a trading bot with <strong>Python</strong>, and my graduation project studies <em>man-in-the-middle</em> attacks on encrypted communication. In my spare time I\'m making a detective game in Unity. My goal is to be a software engineer who can take an idea all the way to a <strong>product</strong> in people\'s hands.',
     'Yol haritası' => 'Journey', 'Yazılım Mühendisliği · 2022–' => 'Software Engineering · 2022–',
     'Work and Travel · ABD' => 'Work and Travel · USA', 'Ekip çalışması, operasyon · 2025' => 'Teamwork, operations · 2025',
-    'Sponsorluk ekibi' => 'Sponsorship team', 'Diller' => 'Languages', 'Türkçe' => 'Turkish', 'İngilizce' => 'English', 'Almanca' => 'German',
+    'Sponsorluk ekibi' => 'Sponsorship team', 'Mobil uygulama geliştirme · 2026–' => 'Mobile app development · 2026–', 'Diller' => 'Languages', 'Türkçe' => 'Turkish', 'İngilizce' => 'English', 'Almanca' => 'German',
     'Ana dil' => 'Native', 'Orta–iyi' => 'Upper-intermediate', 'Temel' => 'Basic', 'İlgi alanları' => 'Interests',
     'Yazılım geliştirme, veritabanı sistemleri ve' => 'Software development, database systems and', 'sistem tasarımı' => 'system design',
     'Veri yapıları · Algoritmalar · OOP' => 'Data structures · Algorithms · OOP',
+    'Mobil ürünler, doğal dil işleme ve' => 'Mobile products, natural language processing and', 'siber güvenlik' => 'cybersecurity',
+    'Oyun tasarımı · Algoritmik trade · Sistem tasarımı' => 'Game design · Algorithmic trading · System design',
 
     // Projeler
     'Seçilmiş' => 'Selected', 'işler' => 'work',
     'Kaydırdıkça kartlar üst üste biner. Detaylar için bir projeye tıkla.' => 'Cards stack as you scroll. Click a project for the full story.',
     'Kategori' => 'Category', 'Tümü' => 'All', 'Projeler yükleniyor…' => 'Loading projects…',
+    'Mobil' => 'Mobile', 'Yapay Zekâ & Veri' => 'AI & Data', 'Güvenlik' => 'Security', 'Web' => 'Web',
 
     // GitHub
     'GitHub\'da' => 'On', 'neler var' => 'GitHub', 'Herkese açık repolarım; GitHub\'dan otomatik güncellenir.' => 'My public repositories, updated automatically from GitHub.',
@@ -88,6 +95,7 @@ const EN = [
     'Araç' => 'Tool', 'çantası' => 'kit',
     'Her teknolojiyi nerede ve nasıl kullandığım. Bir projeye tıkla, o projede kullandıklarım öne çıksın.' => 'Where and how I use each technology. Pick a project to highlight what it uses.',
     'Projeye göre' => 'By project', 'Hepsi' => 'All', 'Portfolyo' => 'Portfolio', 'Java GUI' => 'Java GUI', 'Yönetim Paneli' => 'Admin Panel', 'Hava Widget\'ı' => 'Weather Widget',
+    'Bitirme projesi' => 'Graduation project', 'Spoiler tespiti' => 'Spoiler detection', 'Trade botu' => 'Trading bot',
     'Çubuklar kullanım sıklığını gösterir: kaç projede ve ne kadar düzenli kullandığım.' => 'Bars show how often I use it: in how many projects and how regularly.',
 
     // Araçlar bölümü
@@ -167,6 +175,10 @@ const EN_JS = [
     'Temayı değiştir' => 'Toggle theme', 'E-posta adresini kopyala' => 'Copy email address', 'CV\'yi indir (PDF)' => 'Download CV (PDF)',
     'Sayfalar' => 'Pages', 'Araçlar' => 'Tools', 'İşlemler' => 'Actions', 'Sonuç yok' => 'No results', 'bana yaz' => 'write to me',
     'Frontend' => 'Frontend', 'Full-Stack' => 'Full-Stack', 'PHP / MySQL' => 'PHP / MySQL', 'Proje' => 'Project',
+    'Mobil' => 'Mobile', 'Web' => 'Web', 'Yapay Zekâ & Veri' => 'AI & Data', 'Oyun' => 'Game', 'Güvenlik' => 'Security',
+    'Bitirme projesi' => 'Graduation project', 'Spoiler tespiti' => 'Spoiler detection', 'Duygu analizi' => 'Sentiment analysis', 'Trade botu' => 'Trading bot',
+    '10 Saniye' => '10 Seconds', 'Hava harmanlayıcı' => 'Weather blender', 'İndirim' => 'Deals app', 'Personel kataloğu' => 'Staff catalog',
+    'Haber göç aracı' => 'News migration tool', 'Not analizi' => 'Grade analyzer', 'Portfolyo' => 'Portfolio',
     'Detaylar' => 'Details', 'Demo' => 'Demo', 'Bu kategoride henüz proje yok.' => 'No projects in this category yet.',
     'projede' => 'projects', 'Kullandığım yerler' => 'Where I used it', 'Kullanım sıklığı' => 'Usage',
     'Aynı para birimi' => 'Same currency', 'kuru' => 'rate', 'Kur alınamadı. İnternet bağlantını kontrol et.' => 'Couldn\'t load the rate. Check your connection.',
