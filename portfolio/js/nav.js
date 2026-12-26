@@ -25,6 +25,7 @@
     links.classList.toggle('open', open);
     ham.classList.toggle('open', open);
     ham.setAttribute('aria-expanded', open);
+    onScroll();
   };
   ham.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   links.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); setDd(false); } });
@@ -47,7 +48,8 @@
 
   /* ── İlerleme çizgisi + küçülen menü ── */
   const bar = $('#nav-progress');
-  let ticking = false;
+  const pill = document.querySelector('.switch');
+  let ticking = false, lastY = scrollY;
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
@@ -55,6 +57,11 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
       navbar.classList.toggle('scrolled', scrollY > 40);
+      // Ana sayfada menü 3D sahnenin üstündeyken saydam, içerik üstündeyken dolu olabilir (cesur tasarım)
+      const ground = document.querySelector('.ground'), g = ground?.getBoundingClientRect(), end = document.querySelector('.finale')?.getBoundingClientRect();
+      navbar.classList.toggle('solid', !g || (g.top < 60 && g.bottom > 60) || end?.top < -30 || links.classList.contains('open'));
+      // Tasarım düğmesi içerik okunurken aşağı kaydırınca çekilir, yukarı kaydırınca geri gelir
+      if (pill && g && Math.abs(scrollY - lastY) > 4) { pill.classList.toggle('away', scrollY > lastY && (g.top < innerHeight - 60 || innerWidth < 900) && scrollY < max - 80); lastY = scrollY; }
       ticking = false;
     });
   };
@@ -68,7 +75,7 @@
   const STATIC = [
     // Bölümler
     ...[
-      ['hero', 'fa-house', 'Ana sayfa'], ['about', 'fa-user', 'Hakkımda'], ['projects', 'fa-layer-group', 'Projeler'],
+      ['hero', 'fa-house', 'Ana sayfa'], ['kod', 'fa-terminal', 'Terminal'], ['gezi', 'fa-plane', 'Gezi'], ['etkinlik', 'fa-ticket', 'Etkinlikler'], ['about', 'fa-user', 'Hakkımda'], ['projects', 'fa-layer-group', 'Projeler'],
       ['skills', 'fa-toolbox', 'Araç çantası'], ['tools', 'fa-wand-magic-sparkles', 'Online araçlar'],
       ['cv-maker', 'fa-id-card', 'CV Maker'], ['contact', 'fa-envelope', 'İletişim'],
     ].map(([id, icon, name]) => ({ group: 'Sayfa', icon, name: T(name), href: `${H}#${id}` })),

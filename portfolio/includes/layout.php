@@ -13,8 +13,9 @@ function pageStart(array $m): void {
     $image = siteUrl($m['image'] ?? 'img/og.png');
     $theme = ($_COOKIE['theme'] ?? 'light') === 'dark' ? 'dark' : 'light';
     $type  = $m['type'] ?? 'website';
+    $design = homeDesign();
     ?><!DOCTYPE html>
-<html lang="tr" data-theme="<?= $theme ?>">
+<html lang="tr" data-theme="<?= $theme ?>" data-design="<?= $design ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,12 +33,12 @@ function pageStart(array $m): void {
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Yazı tipi ve ikon CSS'i sayfanın ilk çizimini bekletmesin (yüklenince devreye girer) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" /></noscript>
-  <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <?php fontLinks(); ?>
+  <link rel="stylesheet" href="<?= asset('css/home.css') ?>" />
+  <link rel="stylesheet" href="<?= asset('css/pages.css') ?>" />
+  <link rel="stylesheet" href="<?= asset('css/world.css') ?>" />
+  <?php if ($design === 'cesur'): ?><link rel="stylesheet" href="<?= asset('css/cesur.css') ?>" /><?php endif; ?>
   <script>window.LANG = <?= json_encode(lang()) ?>; window.I18N = <?= json_encode(jsDict(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
 </head>
 <body>
@@ -61,8 +62,9 @@ function pageEnd(): void {
     <span class="mono" style="font-size:12px"><a href="index.php">← Ana sayfa</a></span>
   </footer>
 </div>
-<script src="js/nav.js" defer></script>
-<script src="js/page.js" defer></script>
+<script src="<?= asset('js/nav.js') ?>" defer></script>
+<script src="<?= asset('js/visuals.js') ?>" defer></script>
+<script src="<?= asset('js/page.js') ?>" defer></script>
 </body>
 </html>
 <?php

@@ -75,6 +75,8 @@ $settings = [
     'telegram_enabled' => setting('telegram_enabled', '0') === '1',
     'telegram_token'   => setting('telegram_token', ''),
     'telegram_chat'    => setting('telegram_chat', ''),
+    'home_design'      => setting('home_design', HOME_DEFAULT),
+    'design_switch'    => setting('design_switch', '1') === '1',
 ];
 $meet = meetConfig();
 $mailReady = function_exists('mail') && (ini_get('sendmail_path') || ini_get('SMTP'));
@@ -133,6 +135,8 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
         <span class="nav-sep">İçerik</span>
         <button class="nav-item" data-tab="projects"><i class="fa-solid fa-layer-group"></i>Projeler</button>
         <button class="nav-item" data-tab="posts"><i class="fa-solid fa-pen-nib"></i>Blog</button>
+        <button class="nav-item" data-tab="trips"><i class="fa-solid fa-plane"></i>Geziler</button>
+        <button class="nav-item" data-tab="gigs"><i class="fa-solid fa-ticket"></i>Etkinlikler</button>
         <button class="nav-item" data-tab="certificates"><i class="fa-solid fa-award"></i>Sertifikalar</button>
         <button class="nav-item" data-tab="testimonials"><i class="fa-solid fa-quote-left"></i>Referanslar</button>
         <button class="nav-item" data-tab="cv"><i class="fa-solid fa-file-lines"></i>CV</button>
@@ -221,6 +225,8 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
         'posts' => 'Yayında olan yazılar blog sayfasında ve ana sayfada (son 3) görünür. Taslaklar yalnızca burada durur.',
         'certificates' => 'Sertifikalar, kurslar ve başarılar ana sayfadaki "Sertifikalar" bölümünde listelenir. Liste boşken bölüm gizlenir.',
         'testimonials' => 'Seninle çalışmış kişilerin kısa yorumları. Yalnızca gerçek kişilerden, izin alarak ekle. Liste boşken bölüm gizlenir.',
+        'trips' => 'Ana sayfadaki pasaporta damga olarak basılır. Sıra numarası küçük olan önce gelir.',
+        'gigs' => 'Ana sayfadaki sahne durağında yaka kartı olarak asılır. Rolün kartın rengini belirler. Yalnızca gerçekten yer aldığın etkinlikleri ekle.',
         'bookings' => 'Ziyaretçilerin iletişim bölümündeki "Görüşme ayarla" sekmesinden gönderdiği talepler. Onayladığında ya da reddettiğinde kişiye e-postayla haber ver (✉ düğmesi hazır taslak açar). Bekleyen ve onaylanan saatler sitede dolu görünür. Uygun saatleri Ayarlar sekmesinden belirle.',
         'guestbook' => 'Ziyaretçilerin bıraktığı notlar. Onayladıkların ana sayfada ve defter sayfasında görünür, onaylanmayanlar yalnızca burada durur.',
       ][$name] ?>
@@ -312,6 +318,14 @@ $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_
             </div>
           </div>
         </div>
+        <form class="card form-stack" id="design-form">
+          <span class="lab">Site tasarımı</span>
+          <div class="field"><label for="ds-home">Ziyaretçiyi hangi tasarım karşılasın?</label>
+            <select id="ds-home" name="home_design"><?php foreach (HOME_DESIGNS as $k => $v): ?><option value="<?= $k ?>" <?= $settings['home_design'] === $k ? 'selected' : '' ?>><?= $h($v) ?></option><?php endforeach; ?></select>
+            <small>Gezegen: gün boyu dönen 3D gezegen. Cesur: dev E-G-E harfleri ve tam ekran renkler.</small></div>
+          <label class="check"><span class="switch"><input type="checkbox" name="design_switch" <?= $settings['design_switch'] ? 'checked' : '' ?>><span></span></span> Ziyaretçi sağ alttaki düğmeyle tasarımı değiştirebilsin</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn">Kaydet</button> <a class="btn soft" href="../index.php?tasarim=gezegen" target="_blank" rel="noopener">Gezegen'i aç</a> <a class="btn soft" href="../index.php?tasarim=cesur" target="_blank" rel="noopener">Cesur'u aç</a></div>
+        </form>
         <form class="card form-stack" id="settings-form">
           <span class="lab">Bildirimler &amp; site</span>
           <label class="check"><span class="switch"><input type="checkbox" name="notify_enabled" <?= $settings['notify_enabled'] ? 'checked' : '' ?>><span></span></span> Yeni mesaj, görüşme talebi ya da defter notu gelince e-posta gönder</label>

@@ -60,7 +60,7 @@ pageStart([
   </div>
   <div class="card gallery">
     <div class="big" style="background:<?= projectTint($p['title']) ?>">
-      <?php if ($images): ?><img id="gallery-main" src="<?= e($images[0]['path']) ?>" alt="<?= e($p['title']) ?> ekran görüntüsü"><?php else: ?><span aria-hidden="true"><?= e($p['emoji'] ?: '🖥️') ?></span><?php endif; ?>
+      <?php if ($images): ?><img id="gallery-main" src="<?= e($images[0]['path']) ?>" alt="<?= e($p['title']) ?> ekran görüntüsü"><?php else: ?><span class="p-vis" data-visual="<?= e($p['title']) ?>" aria-hidden="true"><?= e($p['emoji'] ?: '🖥️') ?></span><?php endif; ?>
     </div>
     <?php if (count($images) > 1): ?>
       <div class="thumbs"><?php foreach ($images as $i => $img): ?><button type="button" class="<?= $i ? '' : 'on' ?>" data-shot="<?= e($img['path']) ?>" aria-label="<?= $i + 1 ?>. görsel"><img src="<?= e($img['path']) ?>" alt="" loading="lazy"></button><?php endforeach; ?></div>

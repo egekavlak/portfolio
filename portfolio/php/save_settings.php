@@ -3,6 +3,7 @@
  * php/save_settings.php — site ayarları (Admin)
  * group = "notify" (varsayılan): notify_email, notify_enabled, site_url, telegram_enabled, telegram_token, telegram_chat
  * group = "meet": meet_enabled, meet_days[], meet_start, meet_end, meet_len, meet_horizon, meet_where
+ * group = "design": home_design (gezegen | cesur), design_switch
  * group = "telegram_test": kayıtlı/verilen bilgilerle deneme mesajı gönderir
  */
 require_once '../includes/auth.php';
@@ -21,6 +22,14 @@ try {
         if ($token === '' || $chat === '') apiOut(false, 'Önce bot token ve sohbet kimliğini gir.');
         $ok = telegramSend($token, $chat, "✅ Portfolyo bildirimleri çalışıyor.\n" . siteUrl());
         apiOut($ok, $ok ? 'Test mesajı gönderildi, Telegram\'a bak.' : 'Gönderilemedi. Token ve sohbet kimliğini kontrol et; bota önce /start yazmış olmalısın.');
+    }
+
+    if ($group === 'design') {
+        $design = (string)($b['home_design'] ?? '');
+        if (!isset(HOME_DESIGNS[$design])) apiOut(false, 'Geçersiz tasarım.');
+        saveSetting($db, 'home_design', $design);
+        saveSetting($db, 'design_switch', !empty($b['design_switch']) ? '1' : '0');
+        apiOut(true, 'Tasarım ayarı kaydedildi.');
     }
 
     if ($group === 'meet') {

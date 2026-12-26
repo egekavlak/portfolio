@@ -5,6 +5,8 @@
  *
  * Alan türleri: text, textarea, markdown, url, int, bool, month, datetime, select (options ile)
  */
+require_once __DIR__ . '/world_data.php';
+
 const ENTITIES = [
     'posts' => [
         'label' => 'Yazı', 'order' => 'created_at DESC', 'slug' => true, 'timestamps' => true,
@@ -31,6 +33,31 @@ const ENTITIES = [
             'name'       => ['type' => 'text',     'label' => 'Ad Soyad', 'required' => true, 'max' => 150],
             'role'       => ['type' => 'text',     'label' => 'Unvan / ilişki', 'hint' => 'Örn. Vardiya Müdürü, Work and Travel 2025', 'max' => 200],
             'quote'      => ['type' => 'textarea', 'label' => 'Yorum', 'required' => true, 'max' => 600],
+            'is_active'  => ['type' => 'bool',     'label' => 'Sitede göster', 'default' => true],
+            'sort_order' => ['type' => 'int',      'label' => 'Sıra', 'default' => 0],
+        ],
+    ],
+    'trips' => [
+        'label' => 'Gezi', 'order' => 'sort_order ASC, visited_on DESC, id ASC',
+        'fields' => [
+            'place'      => ['type' => 'text',     'label' => 'Şehir / yer', 'required' => true, 'max' => 150],
+            'country'    => ['type' => 'text',     'label' => 'Ülke', 'max' => 100],
+            'kind'       => ['type' => 'select',   'label' => 'Tür', 'default' => 'visited', 'options' => TRIP_KINDS],
+            'visited_on' => ['type' => 'month',    'label' => 'Tarih'],
+            'note'       => ['type' => 'textarea', 'label' => 'Not', 'hint' => 'Tek cümle: oradan aklında kalan şey.', 'max' => 160],
+            'is_active'  => ['type' => 'bool',     'label' => 'Sitede göster', 'default' => true],
+            'sort_order' => ['type' => 'int',      'label' => 'Sıra', 'default' => 0],
+        ],
+    ],
+    'gigs' => [
+        'label' => 'Etkinlik', 'order' => 'sort_order ASC, held_on DESC, id ASC',
+        'fields' => [
+            'title'      => ['type' => 'text',     'label' => 'Etkinlik adı', 'required' => true, 'max' => 200],
+            'role'       => ['type' => 'select',   'label' => 'Rolün', 'default' => 'attendee', 'options' => GIG_ROLES],
+            'place'      => ['type' => 'text',     'label' => 'Yer', 'max' => 150],
+            'held_on'    => ['type' => 'month',    'label' => 'Tarih'],
+            'note'       => ['type' => 'textarea', 'label' => 'Ne yaptın?', 'hint' => 'Tek cümle: kaç kişi, hangi iş, ne sonuç.', 'max' => 180],
+            'url'        => ['type' => 'url',      'label' => 'Bağlantı'],
             'is_active'  => ['type' => 'bool',     'label' => 'Sitede göster', 'default' => true],
             'sort_order' => ['type' => 'int',      'label' => 'Sıra', 'default' => 0],
         ],

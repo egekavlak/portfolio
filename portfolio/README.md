@@ -16,6 +16,15 @@ portfolio/
 ├── js/
 │   └── main.js             ← Tüm JS (DOM, AJAX, Validasyon, Slider, Typed Effect)
 ├── css/home.css            ← Ana sayfa stili (bento tasarım, açık/koyu tema)
+├── css/world.css           ← Sitenin genel görünümü + "Gezegen" tasarımı (home.css sonrasında yüklenir)
+├── css/cesur.css           ← "Cesur" tasarım (yalnızca o seçiliyken world.css'in üstüne yüklenir)
+├── includes/home/          ← Ana sayfa parçaları: gezegen.php, cesur.php (üst kısım) · bolumler.php (ortak)
+├── js/planet.js            ← "Gezegen" 3D sahnesi
+├── js/cesur.js             ← "Cesur" 3D sahnesi (dev E-G-E harfleri)
+├── js/3d/                  ← İki sahnenin ortak modelleri, arazisi ve çizim döngüsü (Three.js: js/vendor/)
+├── js/visuals.js           ← Öne çıkan projelerin görselleri
+├── js/world.js             ← Terminal, pasaport, kalkış panosu ve yaka kartları
+├── includes/world_data.php ← Gezi / etkinlik türleri ve başlangıç kayıtları
 ├── php/
 │   ├── get_projects.php    ← AJAX: Yayındaki projeleri sıralı çeker
 │   ├── send_message.php    ← AJAX: İletişim formunu DB'ye kaydeder
@@ -60,7 +69,8 @@ Gereken tek şey PHP (`php -v`); yoksa `brew install php`.
 
 | Özellik | Nerede |
 |---|---|
-| Bento ana sayfa, kaydırma efektleri, açık/koyu tema | `index.php` |
+| İki 3D ana sayfa tasarımı: Gezegen ve Cesur (`?tasarim=gezegen`, `?tasarim=cesur`) | `index.php` |
+| Varsayılan tasarım ve sağ alttaki değiştirme düğmesi | panel › Ayarlar › Site tasarımı |
 | Türkçe / İngilizce (`?lang=en`, tarayıcı dili algılanır) | `includes/i18n.php` |
 | Proje detay sayfaları + ekran görüntüsü galerisi | `proje.php?slug=…` |
 | Blog (Markdown, taslak/yayında) | `blog.php`, `yazi.php` |

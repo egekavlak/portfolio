@@ -4,9 +4,8 @@
  *
  *  1. Tema (açık / koyu) + cookie
  *  2. Nav — aktif link, hamburger
- *  3. Sayaç animasyonu
- *  4. Projeler — AJAX + yığın kartlar
- *  5. Kaydırmaya bağlı efektler (şeritler, canlanan metin, yığın)
+ *  3. Projeler — AJAX: öne çıkan paneller (js/visuals.js) + süzülebilir liste
+ *  5. Kaydırmaya bağlı efektler (canlanan metin, üst üste binen paneller)
  *  6. Araç çantası — nerede kullandım + projeye göre filtre
  *  7. CV Maker — canlı önizleme + PDF
  *  8. İletişim formu — validasyon + AJAX (+ 8b. görüşme ayarla)
@@ -69,131 +68,72 @@ if (themeBtn) {
    Burada yalnızca kaydırırken aktif bölümü işaretleme kalıyor.
 ══════════════════════════════════════════════ */
 function highlightActiveSection() {
-  const y = window.scrollY + 140;
   $$('section[id]').forEach(sec => {
     const link = $(`.nav-links a[href="#${sec.id}"]`);
-    if (link) link.classList.toggle('active', y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight);
+    if (!link) return;
+    const r = sec.getBoundingClientRect();
+    link.classList.toggle('active', r.top <= 140 && r.bottom > 140);
   });
 }
 
 /* ══════════════════════════════════════════════
-   3. SAYAÇ ANİMASYONU (hero "Kısaca" kartı)
+   3. PROJELER — AJAX (PHP): öne çıkan paneller + süzülebilir liste
 ══════════════════════════════════════════════ */
-const statsEl = $('#hero-stats');
-if (statsEl) {
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      $$('[data-count]', entry.target).forEach(el => {
-        const target = +el.dataset.count;
-        let current = 0;
-        const timer = setInterval(() => {
-          current = Math.min(current + 1, target);
-          el.textContent = current;
-          if (current >= target) clearInterval(timer);
-        }, 70);
-      });
-      counterObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.4 });
-  counterObserver.observe(statsEl);
-}
-
-/* ══════════════════════════════════════════════
-   4. PROJELER — AJAX (PHP) + yığın kartlar
-══════════════════════════════════════════════ */
-const projectsContainer = $('#projects-container');
+const casesEl = $('#cases');
+const listEl = $('#projects-container');
 const CATEGORY_LABELS = { mobile: 'Mobil', web: 'Web', ai: 'Yapay Zekâ & Veri', game: 'Oyun', security: 'Güvenlik', frontend: 'Frontend', fullstack: 'Full-Stack', php: 'PHP / MySQL' };
+let allProjects = [];
 
-async function loadProjects(filter = 'all') {
-  projectsContainer.innerHTML = '<div class="loading-spinner"><div class="spinner"></div><p>Projeler yükleniyor…</p></div>';
+const projectUrl = p => (p.slug ? `proje.php?slug=${encodeURIComponent(p.slug)}` : '');
+const isLink = u => u && u !== '#';
+
+async function loadProjects() {
   try {
-    const url = filter === 'all' ? 'php/get_projects.php' : `php/get_projects.php?category=${encodeURIComponent(filter)}`;
-    const res  = await fetch(url);
-    const data = await res.json();
-    if (!data.success) renderProjects(demoProjects(filter));         // DB bağlantısı yok → örnek projeler
-    else if (data.projects.length > 0) renderProjects(data.projects);
-    else projectsContainer.innerHTML = `<p class="proj-empty">${T('Bu kategoride henüz proje yok.')}</p>`;
+    const data = await (await fetch('php/get_projects.php')).json();
+    allProjects = data.success && data.projects.length ? data.projects : demoProjects('all');
   } catch {
-    renderProjects(demoProjects(filter));                            // PHP çalışmıyor → örnek projeler
+    allProjects = demoProjects('all');                               // PHP ya da veritabanı yok → kısa liste
   }
+  renderCases();
+  renderList('all');
 }
 
-// Proje başlığına göre sağdaki görseli seç
-function visualFor(p) {
-  const t = String(p.title || '').toLocaleLowerCase('tr-TR');
-  const has = (...k) => k.some(w => t.includes(w));
-  const tbl = (head, rows) => `<div class="tbl"><div class="r h">${head.map(h => `<span>${h}</span>`).join('')}</div>${rows.map(r => `<div class="r"><span>${r[0]}</span><span class="c2">${r[1]}</span><span class="st ${r[3] || 'ok'}">${r[2]}</span></div>`).join('')}</div>`;
-  if (has('eventas')) {
-    return { bg: '#ffe9dc', html: tbl(['Vardiya', 'Saat', 'Durum'], [['Fuar · Hostes', '09:00', 'Girişte'], ['Kongre · Garson', '12:30', 'Atandı', 'dr'], ['Gala · Karşılama', '19:00', 'Atandı', 'dr']]) };
-  }
-  if (has('berber')) {
-    return { bg: '#e3f7e9', html: tbl(['Saat', 'Hizmet', 'Durum'], [['10:00', 'Saç kesimi', 'Onaylı'], ['10:45', 'Sakal', 'Bekliyor', 'dr'], ['11:30', 'Saç + sakal', 'Onaylı']]) };
-  }
-  if (has('duygu')) {
-    return { bg: '#f1e9ff', html: tbl(['Model', 'Macro-F1', ''], [['Naive Bayes', '0.862', 'TF-IDF', 'dr'], ['Logistic Reg.', '0.900', 'TF-IDF', 'dr'], ['Linear SVM', '0.902', 'En iyi']]) };
-  }
-  if (has('trade', 'kripto')) {
-    return { bg: '#eaf9c4', html: tbl(['Backtest', 'Değer', ''], [['Getiri', '+12,5%', '1 yıl'], ['Maks. düşüş', '−3,3%', 'Düşük'], ['Kazanma oranı', '76%', '74 işlem', 'dr']]) };
-  }
-  if (has('göç', 'goc', 'mitm', 'spoiler', 'kapıcı', 'saniye')) {
-    const palette = { 'göç': '#fff4cf', mitm: '#dff1ff', spoiler: '#f1e9ff', 'kapıcı': '#ffe7d6', saniye: '#e6ecff' };
-    const key = Object.keys(palette).find(k => t.includes(k)) || 'göç';
-    return { bg: palette[key], html: `<div class="v-generic">${escHtml(p.emoji || '🖥️')}</div>` };
-  }
-  if (has('bookify', 'rezervasyon')) {
-    const days = Array.from({ length: 21 }, (_, i) => i + 2)
-      .map(d => `<span class="${d === 8 ? 'on' : [5, 11, 14].includes(d) ? 'bk' : ''}">${d}</span>`).join('');
-    return { bg: '#ffe7d6', html: `<div class="cal"><div class="mh"><span>Kasım</span><span style="font-size:13px;font-weight:500">3 rezervasyon</span></div>${['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(d => `<span>${d}</span>`).join('')}${days}</div>` };
-  }
-  if (has('araç', 'arac', 'tool', 'qr')) {
-    const pat = '1110111100110011110111010101011101111011001011101'.split('');
-    return { bg: '#eaf9c4', html: `<div class="qrw"><div class="qrbox"><div class="qr">${pat.map(c => `<i class="${c === '0' ? 'e' : ''}"></i>`).join('')}</div><small>egekavlak.com</small></div></div><div class="mini"><span><i class="fa-solid fa-coins"></i>Döviz</span><span><i class="fa-solid fa-stopwatch"></i>24:59</span></div>` };
-  }
-  if (has('java')) {
-    return { bg: '#fff1c9', html: '<div class="fx"><div class="tb">☕ Hesap Makinesi — JavaFX</div><div class="bd"><div class="row">Ürün<i></i></div><div class="row">Tutar<i></i></div><div class="row">KDV %<i></i></div><span class="go">Hesapla</span><div class="res">Toplam: 1.200,00 ₺</div></div></div>' };
-  }
-  if (has('panel', 'yönetim', 'admin', 'kullanıcı')) {
-    return { bg: '#efeaff', html: '<div class="tbl"><div class="r h"><span>Proje</span><span>Kategori</span><span>Durum</span></div><div class="r"><span>Portfolyo</span><span class="c2">fullstack</span><span class="st ok">Yayında</span></div><div class="r"><span>Bookify</span><span class="c2">mysql</span><span class="st ok">Yayında</span></div><div class="r"><span>Java GUI</span><span class="c2">java</span><span class="st dr">Taslak</span></div></div>' };
-  }
-  if (has('hava', 'weather')) {
-    return { bg: '#dceaff', html: '<div class="wcard"><div><div class="c">İstanbul</div><div class="tt">16°</div></div><div style="text-align:right;font-size:14px">⛅<br>Parçalı bulutlu</div><div class="hrs"><span>Şimdi<br>⛅<br>16°</span><span>15<br>☁️<br>16°</span><span>16<br>⛅<br>15°</span><span>17<br>🌤<br>14°</span><span>18<br>🌙<br>13°</span></div></div>' };
-  }
-  if (has('portfolyo', 'portfolio')) {
-    return { bg: 'radial-gradient(100% 100% at 0 0,#dfe5ff,#eef0ff 60%,#f4efff)', html: '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>egekavlak.com</span></div><div class="pin"><div class="h"><small>● Yeni projelere açığım</small>Ege<br>Kavlak</div><div class="b"></div><div class="o"></div><div class="y"></div><div></div><div></div><div></div><div></div></div></div>' };
-  }
-  const palette = ['#e6ecff', '#ffe9dc', '#e3f7e9', '#f1e9ff', '#fff4cf', '#dff1ff'];
-  return { bg: palette[(p.title || '').length % palette.length], html: `<div class="v-generic">${escHtml(p.emoji || '🖥️')}</div>` };
-}
-
-function renderProjects(projects) {
-  const total = String(projects.length).padStart(2, '0');
-  projectsContainer.innerHTML = projects.map((p, i) => {
-    const v = visualFor(p);
-    const tags = String(p.tags || '').split(',').map(t => t.trim()).filter(Boolean);
-    const bullets = Array.isArray(p.bullets) ? p.bullets : [];
-    const url = p.slug ? `proje.php?slug=${encodeURIComponent(p.slug)}` : '';
-    const visual = p.cover ? `<img class="cover" src="${escHtml(p.cover)}" alt="${escHtml(p.title)} ekran görüntüsü" loading="lazy">` : v.html;
+// Öne çıkanlar: her kategorinin (paneldeki sıraya göre) ilk projesi, en fazla 5
+function renderCases() {
+  const seen = new Set();
+  const top = allProjects.filter(p => !seen.has(p.category) && seen.add(p.category)).slice(0, 5);
+  casesEl.innerHTML = top.map((p, i) => {
+    const v = window.Visuals.pick(p, i), url = projectUrl(p), bullets = (Array.isArray(p.bullets) ? p.bullets : []).slice(0, 3);
     return `
-    <article class="sc" data-category="${escHtml(p.category)}" style="--i:${i}">
-      <div class="info">
-        <div class="top"><span class="chip">${escHtml(T(CATEGORY_LABELS[p.category] || p.category || 'Proje'))}</span><span class="no">${String(i + 1).padStart(2, '0')} / ${total}</span></div>
-        <h3>${url ? `<a href="${url}">${escHtml(p.title)}</a>` : escHtml(p.title)}</h3>
-        <p>${escHtml(p.description)}</p>
-        ${bullets.length ? `<ul>${bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
-        <div class="foot">
-          <div class="stk">${tags.map(t => `<span>${escHtml(t)}</span>`).join('')}</div>
-          <div class="plinks">
-            ${url ? `<a class="p" href="${url}">${T('Detaylar')} <i class="fa-solid fa-arrow-right"></i></a>` : ''}
-            ${p.demo_url && p.demo_url !== '#' ? `<a href="${escHtml(p.demo_url)}"${/^https?:/.test(p.demo_url) ? ' target="_blank" rel="noopener"' : ''}>Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
-            ${p.github_url && p.github_url !== '#' ? `<a href="${escHtml(p.github_url)}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>` : ''}
+    <article class="case k-${v.key}" style="--c:${v.bg};--f:${v.fg}">
+      <div class="wide case-in">
+        <div class="case-text">
+          <span class="case-cat">${escHtml(T(CATEGORY_LABELS[p.category] || p.category || 'Proje'))}</span>
+          <h3>${url ? `<a href="${url}">${escHtml(p.title)}</a>` : escHtml(p.title)}</h3>
+          <p>${escHtml(p.description)}</p>
+          ${bullets.length ? `<ul>${bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+          <p class="case-tags">${escHtml(p.tags || '')}</p>
+          <div class="acts">
+            ${url ? `<a class="btn" href="${url}">${T('Detaylar')}</a>` : ''}
+            ${isLink(p.demo_url) ? `<a class="btn alt" href="${escHtml(p.demo_url)}"${/^https?:/.test(p.demo_url) ? ' target="_blank" rel="noopener"' : ''}>${T('Canlı gör')}</a>` : ''}
+            ${isLink(p.github_url) ? `<a class="btn alt" href="${escHtml(p.github_url)}" target="_blank" rel="noopener">GitHub</a>` : ''}
           </div>
         </div>
+        <div class="case-vis">${v.html}</div>
       </div>
-      <div class="vis" style="background:${v.bg}">${visual}${url ? `<a class="vis-link" href="${url}" aria-label="${escHtml(p.title)}" tabindex="-1"></a>` : ''}</div>
     </article>`;
   }).join('');
-  stackCards = $$('.sc', projectsContainer);
+  window.Visuals.wire(casesEl);
+  cases = $$('.case', casesEl);
+  requestFrame();
+}
+
+function renderList(filter) {
+  const list = allProjects.filter(p => filter === 'all' || p.category === filter);
+  listEl.innerHTML = list.length ? list.map(p => {
+    const url = projectUrl(p) || (isLink(p.demo_url) ? p.demo_url : ''), tag = url ? 'a' : 'div';
+    return `<${tag} class="row"${url ? ` href="${escHtml(url)}"` : ''}><b>${escHtml(p.title)}</b><span>${escHtml(p.description)}</span><em>${escHtml(T(CATEGORY_LABELS[p.category] || p.category || ''))}</em></${tag}>`;
+  }).join('') : `<p class="proj-empty">${T('Bu kategoride henüz proje yok.')}</p>`;
   requestFrame();
 }
 
@@ -228,7 +168,7 @@ function demoProjects(filter) {
 $$('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
   $$('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  loadProjects(btn.dataset.filter);
+  renderList(btn.dataset.filter);
 }));
 loadProjects();
 
@@ -258,21 +198,10 @@ function splitWords(node) {
 let scrollWords = [];
 if (scrollText) { splitWords(scrollText); scrollWords = $$('.wd', scrollText); }
 
-const bandsEl = $('.bands');
-const tracks  = $$('.track');
-let stackCards = [];
+let cases = [];
 
 function updateEffects() {
   const vh = window.innerHeight;
-
-  // Şeritler: sayfa kaydıkça zıt yönlere kayar
-  if (bandsEl) {
-    const prog = vh - bandsEl.getBoundingClientRect().top;
-    tracks.forEach(t => {
-      const dir = +t.dataset.dir;
-      t.style.transform = `translateX(${(dir > 0 ? -600 : 0) + dir * prog * 0.45}px)`;
-    });
-  }
 
   // Hakkımda: metnin üstü ekranın %80'ine gelince başlar
   if (scrollText) {
@@ -282,17 +211,11 @@ function updateEffects() {
     scrollWords.forEach((w, i) => w.classList.toggle('on', i < lit));
   }
 
-  // Proje yığını: üstüne yeni kart bindikçe alttaki küçülür ve kararır
-  if (!reduceMotion) {
-    stackCards.forEach((card, i) => {
-      let depth = 0;
-      for (let j = i + 1; j < stackCards.length; j++) {
-        const top    = stackCards[j].getBoundingClientRect().top;
-        const sticky = parseFloat(getComputedStyle(stackCards[j]).top) || 0;
-        depth += Math.min(1, Math.max(0, (vh - top) / (vh - sticky)));
-      }
-      card.style.transform = depth ? `scale(${1 - depth * 0.04})` : '';
-      card.style.filter    = depth ? `brightness(${1 - Math.min(depth, 3) * 0.12})` : '';
+  // Öne çıkan paneller: üstüne yenisi binerken alttaki geriye çekilir
+  if (!reduceMotion && innerWidth >= 900) {
+    cases.forEach((c, i) => {
+      const next = cases[i + 1], k = next ? Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / vh)) : 0;
+      c.style.setProperty('--k', k.toFixed(3));
     });
   }
 
@@ -352,24 +275,16 @@ const KIT = [
 ];
 const kitEl = $('#kit');
 if (kitEl) {
-  kitEl.innerHTML = KIT.map(t => `
-    <article class="card tool" data-p="${t.p.join(' ')}">
-      <div class="hd"><span class="ic" style="background:${t.bg};color:${t.col}"><i class="${t.ic}"></i></span>
-        <div><b>${t.n}</b><small>${t.c}</small></div>
-        <span class="cnt">${t.p.length} ${T('projede')}</span></div>
-      <div class="meter" role="img" aria-label="${T('Kullanım sıklığı')} ${t.lv}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= t.lv ? 'f' : ''}"></i>`).join('')}</div>
-      <p>${LANG === 'en' && t.en ? t.en : t.d}</p>
-      <div class="where"><span class="lab">${T('Kullandığım yerler')}</span>${t.p.map(k => `<a href="#projects">${T(PROJECT_NAMES[k])}</a>`).join('')}</div>
-    </article>`).join('');
+  kitEl.innerHTML = KIT.map((t, i) => `
+    <details class="tool" name="kit" data-p="${t.p.join(' ')}"${i === 0 ? ' open' : ''}>
+      <summary><b${/[ğüşöçıİĞÜŞÖÇ]/.test(t.n) ? '' : ' lang="en"'}>${t.n}</b><span>${T(t.c)}</span></summary>
+      <div><p>${LANG === 'en' && t.en ? t.en : t.d}</p><small>${t.p.map(k => T(PROJECT_NAMES[k])).join(', ')}</small></div>
+    </details>`).join('');
 
   $$('#kit-filter button').forEach(b => b.addEventListener('click', () => {
     const key = b.dataset.p;
     $$('#kit-filter button').forEach(o => o.setAttribute('aria-pressed', o === b));
-    $$('.tool', kitEl).forEach(card => {
-      const on = key === 'all' || card.dataset.p.split(' ').includes(key);
-      card.classList.toggle('dim', !on);
-      card.classList.toggle('hit', on && key !== 'all');
-    });
+    $$('.tool', kitEl).forEach(card => card.classList.toggle('dim', key !== 'all' && !card.dataset.p.split(' ').includes(key)));
   }));
 }
 
@@ -714,7 +629,7 @@ if (cvForm) {
       .then(r => r.json())
       .then(r => {
         if (!r.success) { note.textContent = r.message; return; }
-        fill(r.data); renderCV();
+        openMaker(); fill(r.data); renderCV();
         note.textContent = T('Paylaşılan CV yüklendi. Değiştirip yeniden paylaşabilirsin.');
         $('#cv-maker').scrollIntoView();
       })
@@ -1025,6 +940,22 @@ if (cityBtn) {
     }, () => cityBtn.classList.remove('loading'), { timeout: 10000 });
   });
 }
+
+/* ══════════════════════════════════════════════
+   9b. CV MAKER'I AÇ / KAPAT — bağlantıyla (#cv-maker, ?cv=…) gelindiyse kendiliğinden açılır
+══════════════════════════════════════════════ */
+function openMaker(open = true) {
+  const body = $('#cvm-body'), btn = $('#cvm-toggle');
+  if (!body) return;
+  body.hidden = !open;
+  btn.setAttribute('aria-expanded', open);
+  btn.textContent = open ? T('Kapat') : T('CV\'ni burada yap');
+  dispatchEvent(new Event('resize'));                                // önizleme ölçüsünü yeniden hesaplasın
+}
+$('#cvm-toggle')?.addEventListener('click', () => openMaker($('#cvm-body').hidden));
+const makerFromHash = () => { if (location.hash === '#cv-maker') openMaker(); };
+addEventListener('hashchange', makerFromHash);
+makerFromHash();
 
 /* ══════════════════════════════════════════════
    10. CV POPUP — cv.php'yi sayfadan ayrılmadan önizle / indir

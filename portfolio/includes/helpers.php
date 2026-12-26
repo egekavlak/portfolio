@@ -155,3 +155,43 @@ function webpVariant(string $path): string {
     $webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $path);
     return is_file(dirname(__DIR__) . '/' . $webp) ? $webp : $path;
 }
+
+/* ── Ana sayfa tasarımı ── */
+const HOME_DESIGNS = ['gezegen' => 'Gezegen', 'cesur' => 'Cesur'];
+const HOME_DEFAULT = 'cesur'; // panelden seçim yapılmadıysa açılan tasarım
+
+/** ?tasarim=… (hatırlanır) → çerez → paneldeki varsayılan */
+function homeDesign(): string {
+    $default = setting('home_design', HOME_DEFAULT);
+    if (!isset(HOME_DESIGNS[$default])) $default = HOME_DEFAULT;
+    if (setting('design_switch', '1') !== '1') return $default;
+    $q = $_GET['tasarim'] ?? '';
+    if (is_string($q) && isset(HOME_DESIGNS[$q])) {
+        setcookie('tasarim', $q, ['expires' => time() + 365 * 86400, 'path' => '/', 'samesite' => 'Lax']);
+        return $q;
+    }
+    $c = $_COOKIE['tasarim'] ?? '';
+    return is_string($c) && isset(HOME_DESIGNS[$c]) ? $c : $default;
+}
+
+/** Dosya değişince adresi de değişir; tarayıcı eski CSS/JS'i önbellekten vermez */
+function asset(string $path): string {
+    $t = @filemtime(__DIR__ . '/../' . $path);
+    return $path . ($t ? '?v=' . $t : '');
+}
+
+/** 3D modüllerinin birbirini yüklerken de sürümlü adresi kullanması için */
+function importMap(): string {
+    $map = [];
+    foreach (['js/vendor/three.min.js', 'js/3d/kit.js', 'js/3d/letters.js', 'js/3d/land.js', 'js/3d/models.js', 'js/3d/engine.js'] as $f) $map['./' . $f] = './' . asset($f);
+    return json_encode(['imports' => $map], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+}
+
+/** Yazı tipi ve ikon CSS'i: ilk çizimi bekletmeden yüklenir */
+function fontLinks(): void {
+    $urls = [
+        'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Special+Gothic:wdth,wght@100,400..700&family=Special+Gothic+Condensed+One&display=swap',
+        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
+    ];
+    foreach ($urls as $u) echo '<link rel="stylesheet" href="' . e($u) . '" media="print" onload="this.media=\'all\'" /><noscript><link rel="stylesheet" href="' . e($u) . '" /></noscript>' . "\n  ";
+}

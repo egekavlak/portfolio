@@ -51,7 +51,7 @@ const fmtDate = (s, withTime = true) => {
 const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toLocaleUpperCase('tr-TR');
 
 /* ══════════ Sekmeler (#hash) ══════════ */
-const TITLES = { overview: 'Genel <span class="serif">bakış</span>', stats: '<span class="serif">İstatistikler</span>', projects: '<span class="serif">Projeler</span>', messages: '<span class="serif">Mesajlar</span>', posts: '<span class="serif">Blog</span>', certificates: '<span class="serif">Sertifikalar</span>', testimonials: '<span class="serif">Referanslar</span>', bookings: '<span class="serif">Görüşmeler</span>', guestbook: 'Ziyaretçi <span class="serif">defteri</span>', cv: 'CV <span class="serif">düzenle</span>', settings: '<span class="serif">Ayarlar</span>' };
+const TITLES = { overview: 'Genel <span class="serif">bakış</span>', stats: '<span class="serif">İstatistikler</span>', projects: '<span class="serif">Projeler</span>', messages: '<span class="serif">Mesajlar</span>', posts: '<span class="serif">Blog</span>', certificates: '<span class="serif">Sertifikalar</span>', testimonials: '<span class="serif">Referanslar</span>', trips: '<span class="serif">Geziler</span>', gigs: '<span class="serif">Etkinlikler</span>', bookings: '<span class="serif">Görüşmeler</span>', guestbook: 'Ziyaretçi <span class="serif">defteri</span>', cv: 'CV <span class="serif">düzenle</span>', settings: '<span class="serif">Ayarlar</span>' };
 function showTab(tab) {
   if (!TITLES[tab]) tab = 'overview';
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== tab; });
@@ -433,6 +433,8 @@ const summary = (name, it) => ({
   bookings: [`${fmtSlot(it.slot)} · ${it.name}`, `${it.email} — ${String(it.topic || '').slice(0, 90)}${String(it.topic || '').length > 90 ? '…' : ''}`],
   guestbook: [it.name, `“${String(it.message).slice(0, 100)}${String(it.message).length > 100 ? '…' : ''}” · ${fmtDate(it.created_at)}`],
   certificates: [it.title, [it.issuer, it.issued_on].filter(Boolean).join(' · ') || '—'],
+  trips: [it.place, [it.country, state.entities.trips.fields.kind.options[it.kind], it.visited_on].filter(Boolean).join(' · ')],
+  gigs: [it.title, [state.entities.gigs.fields.role.options[it.role], it.place, it.held_on].filter(Boolean).join(' · ')],
   testimonials: [it.name, `${it.role ? it.role + ' · ' : ''}“${String(it.quote).slice(0, 80)}${String(it.quote).length > 80 ? '…' : ''}”`],
 }[name]);
 
@@ -443,7 +445,7 @@ function renderEntity(name) {
   const label = state.entities[name].label.toLocaleLowerCase('tr-TR');
   list.innerHTML = items.length ? items.map(it => {
     const [title, sub] = summary(name, it);
-    const off = (name === 'posts' && !+it.is_published) || (name === 'testimonials' && !+it.is_active)
+    const off = (name === 'posts' && !+it.is_published) || (['testimonials', 'trips', 'gigs'].includes(name) && !+it.is_active)
       || (name === 'bookings' && (it.status === 'declined' || isPast(it.slot)));
     let badge = '<span></span>', quick = '';
     if (name === 'posts') badge = `<span class="badge ${+it.is_published ? 'ok' : 'off'}">${+it.is_published ? 'Yayında' : 'Taslak'}</span>`;
@@ -507,7 +509,7 @@ function fieldHtml(key, f, val) {
     case 'select':
       return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" name="${key}">${Object.entries(f.options).map(([k, l]) => `<option value="${esc(k)}" ${k === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
     case 'month':
-      return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${key}" type="month" value="${esc(val)}">${hint}</div>`;
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${key}" inputmode="numeric" pattern="\\d{4}(-\\d{2})?" placeholder="2025 ya da 2025-06" title="YYYY ya da YYYY-AA" value="${esc(val)}">${hint}</div>`;
     case 'url':
       return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${key}" type="url" placeholder="https://" value="${esc(val)}">${hint}</div>`;
     default:
@@ -585,6 +587,14 @@ eForm.addEventListener('submit', async e => {
   eModal.close();
   toast(r.message);
   renderEntity(name); updateCounts();
+});
+
+/* ══════════ Ayarlar: site tasarımı ══════════ */
+$('#design-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const r = await api('save_settings.php', { group: 'design', home_design: f.home_design.value, design_switch: f.design_switch.checked });
+  toast(r.message || (r.success ? 'Kaydedildi.' : 'Kaydedilemedi.'), !r.success);
 });
 
 /* ══════════ Ayarlar: bildirim + site adresi ══════════ */

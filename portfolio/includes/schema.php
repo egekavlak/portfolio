@@ -24,6 +24,8 @@ function ensureSchema(PDO $db): void {
         "shared_cvs (id $PK, token CHAR(12) NOT NULL UNIQUE, edit_key CHAR(32) NOT NULL, data TEXT NOT NULL, created_at $DT NULL, updated_at $DT NULL)",
         "settings (name VARCHAR(80) PRIMARY KEY, value TEXT NULL)",
         "bookings (id $PK, name VARCHAR(150) NOT NULL, email VARCHAR(200) NOT NULL, slot VARCHAR(16) NOT NULL, topic TEXT NULL, status VARCHAR(12) NOT NULL DEFAULT 'new', ip_address VARCHAR(45) NOT NULL DEFAULT '', created_at $DT NULL)",
+        "trips (id $PK, place VARCHAR(150) NOT NULL, country VARCHAR(100) NOT NULL DEFAULT '', kind VARCHAR(12) NOT NULL DEFAULT 'visited', visited_on VARCHAR(20) NOT NULL DEFAULT '', note TEXT NULL, is_active INT NOT NULL DEFAULT 1, sort_order INT NOT NULL DEFAULT 0, created_at $DT NULL)",
+        "gigs (id $PK, title VARCHAR(200) NOT NULL, role VARCHAR(12) NOT NULL DEFAULT 'attendee', place VARCHAR(150) NOT NULL DEFAULT '', held_on VARCHAR(20) NOT NULL DEFAULT '', note TEXT NULL, url VARCHAR(500) NOT NULL DEFAULT '', is_active INT NOT NULL DEFAULT 1, sort_order INT NOT NULL DEFAULT 0, created_at $DT NULL)",
         "guestbook (id $PK, name VARCHAR(80) NOT NULL, message TEXT NOT NULL, is_approved INT NOT NULL DEFAULT 0, ip_address VARCHAR(45) NOT NULL DEFAULT '', created_at $DT NULL)",
     ];
     foreach ($tables as $t) {
@@ -33,6 +35,22 @@ function ensureSchema(PDO $db): void {
 
     ensureProjectSchema($db);
     migrateContentV2($db);
+    seedWorldOnce($db);
+}
+
+/** Gezi ve etkinlik başlangıç kayıtları: yalnızca bir kez eklenir, silinirse geri gelmez. */
+function seedWorldOnce(PDO $db): void {
+    if ($db->query("SELECT value FROM settings WHERE name = 'world_seeded'")->fetchColumn() !== false) return;
+    require_once __DIR__ . '/world_data.php';
+    $db->beginTransaction();
+    try {
+        $db->exec("INSERT INTO settings (name, value) VALUES ('world_seeded', '1')");
+        seedWorld($db);
+        $db->commit();
+    } catch (Throwable $e) {
+        $db->rollBack();
+        throw $e;
+    }
 }
 
 /**

@@ -14,6 +14,18 @@
 
   // Mobil menü ve hızlı arama: js/nav.js
 
+  // Ekran görüntüsü olmayan projede ana sayfadaki görsel kullanılır (js/visuals.js)
+  document.querySelectorAll('[data-visual]').forEach(el => {
+    const v = window.Visuals?.pick({ title: el.dataset.visual });
+    if (!v) return;
+    const box = el.parentElement;
+    box.style.cssText = `background:${v.bg};color:${v.fg};--c:${v.bg};--f:${v.fg}`;
+    box.classList.add('vis', `vis-${v.key}`);
+    if (v.key !== 'big') el.removeAttribute('aria-hidden');
+    el.innerHTML = v.html;
+    window.Visuals.wire(el);
+  });
+
   // Galeri: küçük resme tıklayınca büyük görsel değişir
   const main = document.getElementById('gallery-main');
   document.querySelectorAll('[data-shot]').forEach(btn => btn.addEventListener('click', () => {

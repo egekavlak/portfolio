@@ -33,6 +33,8 @@ $navTools = [
 
   <nav class="nav-links" id="nav-links" aria-label="<?= te('Ana menü') ?>">
     <a href="<?= $h ?>#about"><?= te('Hakkımda') ?></a>
+    <a href="<?= $h ?>#gezi"><?= te('Gezi') ?></a>
+    <a href="<?= $h ?>#etkinlik"><?= te('Etkinlikler') ?></a>
     <a href="<?= $h ?>#projects"<?= $isActive('projects') ?>><?= te('Projeler') ?></a>
     <div class="nav-dd">
       <button type="button" class="nav-dd-btn" id="tools-btn" aria-expanded="false" aria-controls="tools-menu"><?= te('Araçlar') ?> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
@@ -44,11 +46,11 @@ $navTools = [
         </div>
         <div class="dd-foot">
           <a href="<?= $h ?>#tools"><?= te('Ana sayfada dene') ?></a>
+          <a href="<?= $h ?>#cv-maker">CV Maker</a>
           <a href="araclar.html" class="dd-all"><?= te('57 aracın tamamı') ?> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
-    <a href="<?= $h ?>#cv-maker">CV Maker</a>
     <a href="blog.php"<?= $isActive('blog') ?>>Blog</a>
     <a href="<?= $h ?>#contact"><?= te('İletişim') ?></a>
     <div class="nav-mobile-extra">

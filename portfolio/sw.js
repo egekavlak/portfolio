@@ -5,7 +5,7 @@
  * - /admin ve /php (API) istekleri asla önbelleğe alınmaz
  * Dosyalar değişince CACHE sürümünü artır.
  */
-const CACHE = 'araclar-v2';
+const CACHE = 'araclar-v3';
 const CORE = [
   'araclar.html', 'css/style.css', 'css/tools.css', 'js/tools.js', 'js/tools-extra.js', 'js/tools-more.js', 'js/tools-convert.js',
   'img/logo.svg', 'img/favicon.svg', 'img/icon-192.png', 'manifest.webmanifest',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(req, { ignoreSearch: same });
+    const hit = await c.match(req, { ignoreSearch: same && !url.searchParams.has('v') });   // ?v= sürümlü dosyalar birbirinin yerine verilmez
     const net = fetch(req).then(res => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);
     return hit || net;
   }));
