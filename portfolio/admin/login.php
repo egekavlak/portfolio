@@ -5,6 +5,7 @@
  */
 require_once '../includes/auth.php';
 require_once '../includes/cv_data.php';   // db.php + cvDb() (bağlantı hatasında die etmez)
+require_once '../includes/helpers.php';
 
 if (adminLoggedIn()) {
     header('Location: dashboard.php');
@@ -30,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             $db = cvDb();
-            if (!$db) throw new RuntimeException('Veritabanına bağlanılamadı. MySQL çalışıyor mu?');
+            if (!$db) throw new RuntimeException('Veritabanına bağlanılamadı. Biraz sonra tekrar dene.');
             $stmt = $db->prepare('SELECT id, username, password_hash FROM admins WHERE username = ? LIMIT 1');
             $stmt->execute([$username]);
             $admin = $stmt->fetch();
@@ -49,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($_SESSION['login_fail'] >= MAX_TRIES) {
                 $_SESSION['login_lock'] = time() + LOCK_SECONDS;
                 $_SESSION['login_fail'] = 0;
+                $lockedFor = LOCK_SECONDS;
                 $error = 'Çok fazla hatalı deneme. ' . LOCK_SECONDS . ' saniye sonra tekrar dene.';
             } else {
                 $left  = MAX_TRIES - $_SESSION['login_fail'];
@@ -66,43 +68,36 @@ $theme = ($_COOKIE['theme'] ?? 'light') === 'dark' ? 'dark' : 'light';
 <html lang="tr" data-theme="<?= $theme ?>">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex" />
-  <title>Admin girişi · Ege Kavlak</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <meta name="theme-color" content="#ff4a00" />
+  <title>Panele giriş · Ege Kavlak</title>
+  <?php fontLinks(); ?>
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
-  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="../<?= asset('admin/admin.css') ?>" />
 </head>
 <body>
-<div class="login-body">
-  <section class="login-art">
-    <a class="login-brand" href="../index.php"><img class="brand-logo" src="../img/logo.svg" alt="" width="34" height="34">Ege Kavlak</a>
-    <h1>Yönetim<br><span class="serif">paneli.</span></h1>
-    <p>Projeleri, gelen mesajları ve CV'yi buradan yönetirsin. Değişiklikler sitede anında görünür.</p>
-  </section>
-
+<main class="login">
+  <div class="login-art"><a class="brand" href="../index.php"><img src="../img/logo.svg" alt="">Ege Kavlak</a></div>
   <section class="login-side">
-    <form class="login-card" method="POST" action="" autocomplete="on">
-      <div>
-        <span class="lab">Admin</span>
-        <h2>Giriş yap</h2>
-      </div>
-      <?php if ($error): ?><div class="alert error" role="alert"><?= htmlspecialchars($error) ?></div><?php endif; ?>
-      <?php if (!$error && $info): ?><div class="alert info"><?= htmlspecialchars($info) ?></div><?php endif; ?>
-      <div class="field">
-        <label for="username">Kullanıcı adı</label>
-        <input type="text" id="username" name="username" value="<?= htmlspecialchars($username) ?>" autocomplete="username" required autofocus />
-      </div>
-      <div class="field">
-        <label for="password">Şifre</label>
-        <input type="password" id="password" name="password" autocomplete="current-password" required />
-      </div>
-      <button type="submit" class="btn" <?= $lockedFor > 0 ? 'disabled' : '' ?>>Giriş yap <i class="fa-solid fa-arrow-right"></i></button>
-      <a class="mu" href="../index.php" style="font-size:14px"><i class="fa-solid fa-arrow-left"></i> Siteye dön</a>
+    <form method="POST" action="">
+      <h1>Panele gir</h1>
+      <?php if ($error): ?><p class="alert error" role="alert"><?= htmlspecialchars($error) ?></p><?php elseif ($info): ?><p class="alert info"><?= htmlspecialchars($info) ?></p><?php endif; ?>
+      <div class="field"><label for="username">Kullanıcı adı</label><input type="text" id="username" name="username" value="<?= htmlspecialchars($username) ?>" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus /></div>
+      <div class="field"><label for="password">Şifre</label><div class="pw"><input type="password" id="password" name="password" autocomplete="current-password" required /><button type="button" id="pw-show" aria-controls="password">Göster</button></div></div>
+      <button type="submit" class="btn" id="go" data-lock="<?= $lockedFor ?>" <?= $lockedFor > 0 ? 'disabled' : '' ?>>Giriş yap</button>
+      <p><a class="link" href="../index.php">Siteye dön</a></p>
     </form>
   </section>
-</div>
+</main>
+<script>
+  const go = document.getElementById('go');
+  if (+go.dataset.lock) setTimeout(() => { go.disabled = false; }, go.dataset.lock * 1000);
+  document.getElementById('pw-show').onclick = e => {
+    const i = document.getElementById('password'), show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; e.target.textContent = show ? 'Gizle' : 'Göster'; i.focus();
+  };
+</script>
 </body>
 </html>

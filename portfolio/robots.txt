@@ -5,4 +5,4 @@ Disallow: /php/
 Disallow: /data/
 Disallow: /includes/
 
-Sitemap: /sitemap.php
+Sitemap: https://egekavlak.online/sitemap.php

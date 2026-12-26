@@ -30,6 +30,9 @@ portfolio/
 │   ├── send_message.php    ← AJAX: İletişim formunu DB'ye kaydeder
 │   ├── save_project.php    ← Admin: Proje ekler / günceller
 │   ├── toggle_project.php  ← Admin: Projeyi sitede gösterir / gizler
+│   ├── reorder_projects.php← Admin: Proje sırasını kaydeder (sürükleyerek)
+│   ├── preview_md.php      ← Admin: Markdown önizleme
+│   ├── ping.php            ← Admin: Yazarken oturumu canlı tutar
 │   ├── delete_project.php  ← Admin: Proje siler
 │   ├── mark_read.php       ← Admin: Mesajı okundu / okunmadı işaretler
 │   ├── delete_message.php  ← Admin: Mesaj siler
@@ -41,8 +44,9 @@ portfolio/
 │   └── schema.php          ← Eksik sütunları (bullets, sort_order) otomatik ekler
 ├── admin/
 │   ├── login.php           ← Admin girişi (5 hatalı denemede 60 sn bekleme)
-│   ├── dashboard.php       ← Panel: Genel bakış · Projeler · Mesajlar · CV · Ayarlar
-│   ├── admin.css / admin.js← Panelin stili ve etkileşimleri
+│   ├── dashboard.php       ← Panel: genel bakış, gelenler, içerik, istatistik, ayarlar (⌘K ile arama)
+│   ├── admin.css / admin.js← Panelin stili ve etkileşimleri (çerçeve rengi: admin.js › TABS)
+│   ├── img/                ← Giriş ekranı ve tasarım seçici görselleri
 │   └── logout.php          ← Güvenli çıkış
 └── sql/
     └── portfolio_db.sql    ← Veritabanı şeması + örnek veriler
@@ -80,6 +84,9 @@ Gereken tek şey PHP (`php -v`); yoksa `brew install php`.
 | CV Maker: 3 şablon, PDF, paylaşım bağlantısı | ana sayfa, `php/cv_share.php` |
 | Çerezsiz ziyaretçi istatistikleri | panel › İstatistikler |
 | Spam koruması (tuzak alan, süre, hız sınırı) + e-posta bildirimi | `php/send_message.php` |
+| Bekleyen mesaj, görüşme ve defter notlarını tek listeden yanıtlama | panel › Genel bakış |
+| Projeleri sürükleyerek sıralama (klavyede ok tuşları) | panel › Projeler |
+| Panelde her şeyi arama (⌘K) ve kaydetme (⌘S) | panel |
 | Veritabanı yedeği indirme | panel › Ayarlar |
 | SEO: paylaşım kartı, site haritası, yapılandırılmış veri | `sitemap.php`, `img/og.png` |
 
@@ -92,8 +99,8 @@ PHP 8+ destekleyen herhangi bir paylaşımlı hosting yeterli (cPanel/Plesk). My
 3. Yerel verilerini taşımak için `data/portfolio.sqlite` dosyasını da yükle (yüklemezsen ilk açılışta varsayılan verilerle oluşur).
 4. `data/` ve `uploads/` klasörlerine yazma izni ver (genelde 755; olmazsa 775).
 5. `/admin/login.php` ile gir ve **şifreni değiştir** (Ayarlar).
-6. Panel › Ayarlar › *Site adresi* alanına alan adını yaz (ör. `https://egekavlak.com`).
-7. `robots.txt` içindeki satırı tam adresle güncelle: `Sitemap: https://egekavlak.com/sitemap.php`
+6. Panel › Ayarlar › *Site adresi* alanına alan adını yaz (ör. `https://egekavlak.online`).
+7. `robots.txt` içindeki satırı tam adresle güncelle: `Sitemap: https://egekavlak.online/sitemap.php`
 8. Hosting panelinden **SSL (Let's Encrypt)** aç.
 9. Google Search Console'a siteyi ekleyip site haritasını gönder.
 
