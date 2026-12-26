@@ -279,6 +279,40 @@ async function readText(file) {
   const utf = new TextDecoder('utf-8').decode(buf);
   return utf.includes('�') ? new TextDecoder('windows-1254').decode(buf) : utf.replace(/^﻿/, '');
 }
+/**
+ * CSV'deki sayıları tanı. SheetJS "85,5" değerini 855 okuduğu için hücreler metin gelir, burada çevrilir.
+ * Ondalık işareti dosyanın kendisinden anlaşılır; belirsizse ("1.234") ve başı 0'sa (telefon, posta kodu) metin kalır.
+ */
+function xlNumbers(ws) {
+  const cells = Object.keys(ws).filter(k => k[0] !== '!').map(k => ws[k]).filter(c => c.t === 's');
+  const has = re => cells.some(c => re.test(c.v.trim()));
+  const comma = has(/^-?(\d+|\d{1,3}(\.\d{3})+),\d+$/), dot = !comma && has(/^-?\d+\.(\d{1,2}|\d{4,})$/);
+  for (const c of cells) {
+    const s = c.v.trim();
+    let n = null;
+    if (/^-?(0|[1-9]\d{0,14})$/.test(s)) n = +s;
+    else if (comma && /^-?(0|[1-9]\d*|[1-9]\d{0,2}(\.\d{3})+)(,\d+)?$/.test(s)) n = +s.replace(/\./g, '').replace(',', '.');
+    else if (dot && /^-?(0|[1-9]\d*)\.\d+$/.test(s)) n = +s;
+    if (n !== null) { c.t = 'n'; c.v = n; delete c.w; }
+  }
+}
+/** CSV yaz: ; ile ayrılan (Türkçe Excel) dosyada ondalık işareti virgüldür */
+function xlCsv(ws, FS) {
+  const X = window.XLSX, r = X.utils.decode_range(ws['!ref'] || 'A1'), lines = [];
+  for (let R = r.s.r; R <= r.e.r; R++) {
+    const row = [];
+    for (let C = r.s.c; C <= r.e.c; C++) {
+      const c = ws[X.utils.encode_cell({ r: R, c: C })];
+      let v = !c || c.v == null ? '' : c.t === 'n' && (!c.z || /^(General|[#0,.]+)$/.test(c.z)) ? String(c.v) : X.utils.format_cell(c);
+      if (c?.t === 'n' && FS === ';' && /^-?\d+\.\d+$/.test(v)) v = v.replace('.', ',');
+      row.push(v.includes(FS) || /["\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    }
+    lines.push(row.join(FS));
+  }
+  return lines.join('\r\n');
+}
+/** Tarihleri saat dilimi kaydırmadan yaz: 2026-11-08 ya da 2026-11-08T14:30 */
+const xlDate = d => { d = new Date(Math.round(+d / 6e4) * 6e4); const t = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; return isoDay(d) + (t === '00:00' ? '' : 'T' + t); };
 async function xlLoad(file) {
   const st = $('xl-status');
   try {
@@ -293,8 +327,9 @@ async function xlLoad(file) {
     } else if (ext === 'csv' || ext === 'tsv') {
       const text = await readText(file), head = text.split('\n')[0];
       const FS = ext === 'tsv' ? '\t' : (head.split(';').length > head.split(',').length ? ';' : ',');
-      xlBook = X.read(text, { type: 'string', FS, raw: false });
-    } else xlBook = X.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+      xlBook = X.read(text, { type: 'string', FS, raw: true });
+      xlNumbers(xlBook.Sheets[xlBook.SheetNames[0]]);
+    } else xlBook = X.read(await file.arrayBuffer(), { type: 'array', cellDates: true, cellNF: true });
     $('xl-sheet').innerHTML = xlBook.SheetNames.map((n, i) => `<option value="${i}">${escHtml(n)}</option>`).join('');
     $('xl-sheet').disabled = xlBook.SheetNames.length < 2;
     xlPreview(); $('xl-run').disabled = false;
@@ -302,7 +337,7 @@ async function xlLoad(file) {
 }
 function xlPreview() {
   const X = window.XLSX, ws = xlBook.Sheets[xlBook.SheetNames[+$('xl-sheet').value || 0]];
-  const rows = X.utils.sheet_to_json(ws, { header: 1, defval: '' });
+  const rows = X.utils.sheet_to_json(ws, { header: 1, defval: '' }).map(r => r.map(c => c instanceof Date ? xlDate(c) : typeof c === 'number' ? String(c).replace('.', ',') : c));
   $('xl-status').textContent = `${xlBook.SheetNames.length} sayfa · bu sayfada ${rows.length} satır, ${Math.max(0, ...rows.map(r => r.length))} sütun`;
   $('xl-preview').hidden = !rows.length;
   $('xl-preview').innerHTML = `<table class="sql-table"><tbody>${rows.slice(0, 15).map((r, i) => `<tr>${r.slice(0, 12).map(c => i ? `<td>${escHtml(c)}</td>` : `<th>${escHtml(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -318,9 +353,9 @@ $('xl-run').addEventListener('click', () => {
     downloadBlob(new Blob([out], { type: to === 'xlsx' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/vnd.oasis.opendocument.spreadsheet' }), `${name}.${to}`);
   } else if (to === 'csv' || to === 'csvc') {
     // Türkçe Excel CSV'yi ; ile ve UTF-8 BOM ile doğru açar
-    downloadBlob(new Blob(['﻿' + X.utils.sheet_to_csv(ws, { FS: to === 'csv' ? ';' : ',' })], { type: 'text/csv;charset=utf-8' }), `${name}${suffix}.csv`);
+    downloadBlob(new Blob(['﻿' + xlCsv(ws, to === 'csv' ? ';' : ',')], { type: 'text/csv;charset=utf-8' }), `${name}${suffix}.csv`);
   } else if (to === 'json') {
-    downloadBlob(new Blob([JSON.stringify(X.utils.sheet_to_json(ws, { defval: null }), null, 2)], { type: 'application/json' }), `${name}${suffix}.json`);
+    downloadBlob(new Blob([JSON.stringify(X.utils.sheet_to_json(ws, { defval: null }).map(row => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, v instanceof Date ? xlDate(v) : v]))), null, 2)], { type: 'application/json' }), `${name}${suffix}.json`);
   } else {
     const html = `<!doctype html><meta charset="utf-8"><title>${escHtml(sheetName)}</title><style>body{font-family:system-ui;padding:20px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px}</style>${X.utils.sheet_to_html(ws, { header: '', footer: '' })}`;
     downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), `${name}${suffix}.html`);
@@ -467,7 +502,7 @@ function auWave() {
   c.width = w; c.height = h;
   const x = c.getContext('2d'), data = auBuf.getChannelData(0), step = Math.ceil(data.length / w);
   x.clearRect(0, 0, w, h);
-  x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#0a84ff';
+  x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink') || '#191c2c';
   for (let i = 0; i < w; i++) {
     let min = 1, max = -1;
     for (let j = 0; j < step; j += 8) { const v = data[i * step + j] || 0; if (v < min) min = v; if (v > max) max = v; }

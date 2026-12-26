@@ -3,11 +3,12 @@
  * - Sayfalar: önce ağ, ağ yoksa önbellek (içerik hep güncel kalır)
  * - CSS/JS/görsel ve CDN dosyaları: önbellekten hemen ver, arkada güncelle
  * - /admin ve /php (API) istekleri asla önbelleğe alınmaz
- * Dosyalar değişince CACHE sürümünü artır.
+ * Dosyalar değişince CACHE ve V sürümünü (ve araclar.html içindeki ?v=) birlikte artır.
  */
-const CACHE = 'araclar-v3';
+const CACHE = 'araclar-v5';
+const V = '?v=5';   // araclar.html içindeki sürümle aynı olmalı
 const CORE = [
-  'araclar.html', 'css/style.css', 'css/tools.css', 'js/tools.js', 'js/tools-extra.js', 'js/tools-more.js', 'js/tools-convert.js',
+  'araclar.html', ...['css/tools.css', 'js/vendor/qrcode.min.js', 'js/tools.js', 'js/tools-extra.js', 'js/tools-more.js', 'js/tools-convert.js'].map(f => f + V),
   'img/logo.svg', 'img/favicon.svg', 'img/icon-192.png', 'manifest.webmanifest',
 ];
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;

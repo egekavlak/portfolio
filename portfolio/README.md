@@ -80,7 +80,8 @@ Gereken tek şey PHP (`php -v`); yoksa `brew install php`.
 | Blog (Markdown, taslak/yayında) | `blog.php`, `yazi.php` |
 | Sertifikalar ve referanslar (boşken gizli) | ana sayfa, panel |
 | GitHub repoları (1 saat önbellek) | `php/github.php` |
-| 31 online araç (şifre, slug, JSON, kelime sayacı, görsel sıkıştırma dahil) | `araclar.html` |
+| 57 online araç: aranabilir liste, bölüme göre renk değiştiren görünüm (liste: `js/tools.js` › `GROUPS`) | `araclar.html`, `css/tools.css` |
+| Araçların çoğu çevrimdışı çalışır; css/js değişince `araclar.html` ve `sw.js` içindeki `?v=` birlikte artırılır | `sw.js` |
 | CV Maker: 3 şablon, PDF, paylaşım bağlantısı | ana sayfa, `php/cv_share.php` |
 | Çerezsiz ziyaretçi istatistikleri | panel › İstatistikler |
 | Spam koruması (tuzak alan, süre, hız sınırı) + e-posta bildirimi | `php/send_message.php` |

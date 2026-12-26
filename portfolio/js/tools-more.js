@@ -229,14 +229,14 @@ salRun();
 /* ══════════════ 32. DERS PROGRAMI ══════════════ */
 const TT_KEY = 'timetable';
 const TT_DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
-const TT_COLORS = ['#0a84ff', '#bf5af2', '#ff9f0a', '#30d158', '#ff375f', '#64d2ff', '#ffd60a', '#ac8e68'];
+const TT_COLORS = ['#ff6a2b', '#ffbe00', '#5fd08f', '#8fa2ff', '#ff8fb0', '#6fd3e8', '#d9b3ff', '#d9c08a'];
 const ttState = store.get(TT_KEY, null) || { items: [
   { id: uid(), name: 'Veri Yapıları', day: 0, start: '09:00', end: '11:50', room: 'B-204' },
   { id: uid(), name: 'Web Programlama', day: 1, start: '13:00', end: '15:50', room: 'Lab-2' },
   { id: uid(), name: 'İngilizce III', day: 3, start: '10:00', end: '11:50', room: 'A-101' },
 ] };
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-const ttColor = name => TT_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % TT_COLORS.length];
+const ttColor = name => TT_COLORS[[...new Set(ttState.items.map(x => x.name))].indexOf(name) % TT_COLORS.length];   // aynı ders aynı renk
 function ttConflicts() {
   const bad = new Set();
   ttState.items.forEach((a, i) => ttState.items.forEach((b, j) => {
@@ -285,11 +285,11 @@ $('tt-png').addEventListener('click', () => {
   const W = 1170, H = 2532, top = 640, left = 110, bottom = 160;
   const colW = (W - left - 40) / days, ppm = (H - top - bottom) / (to - from);
   const c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#101017'); g.addColorStop(1, '#1d1530'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#f5f5f7'; x.font = '700 64px Inter, system-ui, sans-serif'; x.fillText('Ders programı', left, top - 150);
-  x.font = '600 30px Inter, system-ui, sans-serif';
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1c1038'); g.addColorStop(1, '#1c1038'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#f5f5f7'; x.font = '400 132px "Special Gothic Condensed One", system-ui, sans-serif'; x.fillText('DERS PROGRAMI', left, top - 150);
+  x.font = '600 30px "Special Gothic", system-ui, sans-serif';
   TT_DAYS.slice(0, days).forEach((d, i) => { x.fillStyle = 'rgba(245,245,247,.7)'; x.textAlign = 'center'; x.fillText(d.slice(0, 3), left + colW * i + colW / 2, top - 40); });
-  x.textAlign = 'right'; x.font = '500 26px Inter, system-ui, sans-serif';
+  x.textAlign = 'right'; x.font = '500 26px "Special Gothic", system-ui, sans-serif';
   for (let t = from; t <= to; t += 60) {
     const y = top + (t - from) * ppm;
     x.fillStyle = 'rgba(245,245,247,.45)'; x.fillText(`${pad2(t / 60)}:00`, left - 18, y + 9);
@@ -298,22 +298,24 @@ $('tt-png').addEventListener('click', () => {
   x.textAlign = 'left';
   ttState.items.forEach(it => {
     const bx = left + colW * it.day + 6, by = top + (mins(it.start) - from) * ppm + 3, bw = colW - 12, bh = (mins(it.end) - mins(it.start)) * ppm - 6;
-    x.fillStyle = ttColor(it.name); x.beginPath(); x.roundRect(bx, by, bw, bh, 22); x.fill();
+    x.fillStyle = ttColor(it.name); x.fillRect(bx, by, bw, bh);
     x.save(); x.beginPath(); x.rect(bx, by, bw, bh); x.clip();
-    x.fillStyle = '#0b0b10'; x.font = '700 30px Inter, system-ui, sans-serif';
+    x.fillStyle = '#0b0b10'; x.font = '700 30px "Special Gothic", system-ui, sans-serif';
     const words = it.name.split(' '); let line = '', ly = by + 44;
     words.forEach(w => { if (x.measureText(line + w).width > bw - 28 && line) { x.fillText(line.trim(), bx + 14, ly); ly += 36; line = ''; } line += w + ' '; });
     x.fillText(line.trim(), bx + 14, ly);
-    x.font = '500 24px Inter, system-ui, sans-serif'; x.fillText(`${it.start}–${it.end}`, bx + 14, ly + 36);
+    x.font = '500 24px "Special Gothic", system-ui, sans-serif'; x.fillText(`${it.start}–${it.end}`, bx + 14, ly + 36);
     if (it.room) x.fillText(it.room, bx + 14, ly + 66);
     x.restore();
   });
   c.toBlob(b => downloadBlob(b, 'ders-programi.png'), 'image/png');
 });
+// Dönem sonu tahmini: güz için 16 Ocak, bahar için 15 Haziran
+{ const d = new Date(), m = d.getMonth(), y = d.getFullYear(); $('tt-end').value = m > 6 ? `${y + 1}-01-16` : m === 0 && d.getDate() <= 16 ? `${y}-01-16` : `${y}-06-15`; }
 $('tt-ics').addEventListener('click', () => {
   if (!ttState.items.length) return toast('Önce ders ekle');
-  const end = prompt('Dönem hangi tarihte bitiyor? (YYYY-AA-GG)', `${new Date().getFullYear() + (new Date().getMonth() > 7 ? 1 : 0)}-01-16`);
-  if (!end || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
+  const end = $('tt-end').value;
+  if (!end || end < isoDay(new Date())) { $('tt-end').focus(); return toast('Dönemin bittiği günü seç'); }
   const local = (d, t) => `${isoDay(d).replace(/-/g, '')}T${t.replace(':', '')}00`;
   const ev = ttState.items.map(it => {
     const d = new Date(); d.setHours(0, 0, 0, 0);

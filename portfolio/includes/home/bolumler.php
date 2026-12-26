@@ -105,7 +105,7 @@
       <b class="n57" aria-hidden="true">57</b>
       <div>
         <h2><span class="sr-only">57 </span><?= te('ücretsiz araç') ?></h2>
-        <p><?= te('Kayıt yok, kurulum yok; dosyaların tarayıcından çıkmaz. İkisini burada deneyebilirsin.') ?></p>
+        <p><?= te('Kayıt yok, kurulum yok; ofis belgesi çevirisi dışında dosyaların tarayıcından çıkmaz. İkisini burada deneyebilirsin.') ?></p>
         <a class="btn" href="araclar.html"><?= te('Hepsini aç') ?></a><?php if ($toolUses > 0): ?><span class="uses"><?= number_format($toolUses, 0, ',', '.') ?> <?= te('bu ay kullanım') ?></span><?php endif; ?>
       </div>
     </div>

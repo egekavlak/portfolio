@@ -4,76 +4,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Araçlar — Ege Kavlak</title>
+  <meta name="description" content="57 ücretsiz online araç: PDF ve Word dönüştürme, QR kod, not ortalaması, maaş hesaplama, SQL oyun alanı ve daha fazlası. Kayıt yok." />
+  <link rel="canonical" href="https://egekavlak.online/araclar.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Araçlar — Ege Kavlak" />
+  <meta property="og:description" content="57 ücretsiz online araç: PDF ve Word dönüştürme, QR kod, not ortalaması, maaş hesaplama, SQL oyun alanı ve daha fazlası. Kayıt yok." />
+  <meta property="og:url" content="https://egekavlak.online/araclar.html" />
+  <meta property="og:image" content="https://egekavlak.online/img/og.png" />
   <script>
     (function () {
       var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
-      document.documentElement.setAttribute('data-theme', m ? m[1] : 'dark');
+      document.documentElement.setAttribute('data-theme', m ? m[1] : 'light');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Special+Gothic:wdth,wght@100,400..700&family=Special+Gothic+Condensed+One&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" /></noscript>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Special+Gothic:wdth,wght@100,400..700&family=Special+Gothic+Condensed+One&display=swap" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" /></noscript>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#ff4a00" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Araçlar" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/tools.css" />
+  <!-- ?v=: css/js değişince burada ve sw.js içindeki sürümü birlikte artır -->
+  <link rel="stylesheet" href="css/tools.css?v=5" />
 </head>
-<body>
+<body data-view="index" data-tone="hot">
+  <a class="skip" href="#main">İçeriğe geç</a>
 
-  <div class="ambient" aria-hidden="true">
-    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-  </div>
-
-  <!-- ══════════════════ NAV ══════════════════ -->
-  <header class="nav" id="navbar">
-    <div class="nav-inner">
-      <a href="index.php" class="brand"><img class="brand-logo" src="img/logo.svg" alt="" width="34" height="34">Ege Kavlak</a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.php#about">Hakkımda</a></li>
-        <li><a href="index.php#projects">Projeler</a></li>
-        <li><a href="index.php#contact">İletişim</a></li>
-        <li><a href="araclar.html" class="active">Araçlar</a></li>
-      </ul>
-      <div class="nav-right">
-        <button id="theme-toggle" class="round-btn" type="button" aria-label="Tema değiştir"><i class="fa-solid fa-sun"></i></button>
-        <button class="round-btn hamburger" id="hamburger" type="button" aria-label="Menü"><span></span><span></span></button>
-      </div>
-    </div>
+  <header class="bar">
+    <a href="index.php" class="brand"><img src="img/logo.svg" alt="" width="34" height="34"><span>Ege Kavlak</span></a>
+    <nav class="bar-links" id="nav-links" aria-label="Site menüsü">
+      <a href="araclar.html" class="active" aria-current="page">Araçlar</a>
+      <a href="index.php#about">Hakkımda</a>
+      <a href="index.php#gezi">Gezi</a>
+      <a href="index.php#etkinlik">Etkinlikler</a>
+      <a href="index.php#projects">Projeler</a>
+      <a href="blog.php">Blog</a>
+      <a href="index.php#contact">İletişim</a>
+    </nav>
+    <button id="theme-toggle" class="bar-btn" type="button" aria-label="Tema değiştir"></button>
+    <button id="hamburger" class="bar-btn hamburger" type="button" aria-label="Site menüsü" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
   </header>
 
-  <main class="tools-page">
-    <div class="wrap-wide tools-layout">
+  <main class="app" id="main">
 
-      <!-- ══════════════ SIDEBAR ══════════════ -->
-      <aside class="sidebar tile" id="sidebar">
-        <button class="sb-current" id="sb-current" type="button" aria-expanded="false">
-          <span><i class="fa-solid fa-toolbox"></i> <b id="sb-current-name">Araç seç</b></span>
-          <i class="fa-solid fa-chevron-down"></i>
-        </button>
-        <div class="sb-body" id="sb-body">
-          <label class="sb-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="sb-search" placeholder="Araç ara…" autocomplete="off" />
-          </label>
-          <nav class="sb-groups" id="sb-groups" aria-label="Araçlar"></nav>
-          <div class="sb-install" id="sb-install" hidden>
-            <button type="button" class="btn btn-soft btn-sm" id="pwa-install"><i class="fa-solid fa-mobile-screen-button"></i> Uygulama olarak yükle</button>
-            <small id="pwa-hint">İnternetsiz de çalışır.</small>
+    <!-- ══════════════ KENAR MENÜSÜ (araç açıkken) ══════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sb-current" id="sb-current" type="button" aria-expanded="false" aria-controls="sb-body">
+        <span><small>Araç değiştir</small><b id="sb-current-name">Araç seç</b></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="sb-body" id="sb-body">
+        <button class="sb-all" type="button" data-tool=""><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Tüm araçlar</button>
+        <label class="sb-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="sb-search" placeholder="Araç ara" aria-label="Araç ara" autocomplete="off" /></label>
+        <nav class="sb-groups" id="sb-groups" aria-label="Araçlar"></nav>
+      </div>
+    </aside>
+
+    <div class="tool-main">
+
+      <!-- ══════════════ ARAÇ LİSTESİ (açılış) ══════════════ -->
+      <section class="ix" id="ix">
+        <div class="ix-hero">
+          <h1>Araçlar</h1>
+          <div>
+            <p>57 ücretsiz araç. Kayıt yok, kurulum yok. Word, PowerPoint ve Excel çevirisi dışında dosyaların tarayıcından çıkmaz.</p>
+            <label class="ix-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="ix-search" placeholder="Ne yapmak istiyorsun? Örn. pdf birleştir" aria-label="Araç ara" autocomplete="off" /></label>
           </div>
         </div>
-      </aside>
-
-      <!-- ══════════════ İÇERİK ══════════════ -->
-      <div class="tool-main">
+        <div class="ix-recent" id="ix-recent" hidden><h2>Son kullandıkların</h2><div id="ix-recent-list"></div></div>
+        <div class="ix-groups" id="ix-groups"></div>
+        <div class="sb-install" id="sb-install" hidden>
+          <button type="button" class="btn btn-white" id="pwa-install"><i class="fa-solid fa-mobile-screen-button"></i> Uygulama olarak yükle</button>
+          <small id="pwa-hint">Ana ekranına ekle, çoğu araç internetsiz de çalışsın.</small>
+        </div>
+      </section>
 
         <!-- ── QR KOD ── -->
-        <section class="tool-panel tile" id="p-qr">
+        <section class="tool-panel" id="p-qr">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-qrcode"></i></span>
             <div><h1>QR kod oluşturucu</h1><p>Link, Wi-Fi, kişi kartı, konum ve daha fazlası için QR kod oluştur.</p></div>
@@ -209,7 +219,7 @@
         </section>
 
         <!-- ── DÖVİZ ── -->
-        <section class="tool-panel tile" id="p-doviz">
+        <section class="tool-panel" id="p-doviz">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-coins"></i></span>
             <div><h1>Döviz çevirici</h1><p>Avrupa Merkez Bankası'nın günlük referans kurları (30+ para birimi).</p></div>
@@ -234,7 +244,7 @@
         </section>
 
         <!-- ── GENEL BİRİM ÇEVİRİCİ (uzunluk, alan, hacim …) ── -->
-        <section class="tool-panel tile" id="p-unit">
+        <section class="tool-panel" id="p-unit">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-ruler" id="u-icon"></i></span>
             <div><h1 id="u-title">Uzunluk çevirici</h1><p id="u-desc">&nbsp;</p></div>
@@ -259,7 +269,7 @@
         </section>
 
         <!-- ── SAYI TABANI ── -->
-        <section class="tool-panel tile" id="p-taban">
+        <section class="tool-panel" id="p-taban">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-hashtag"></i></span>
             <div><h1>Sayı tabanı çevirici</h1><p>İkilik, sekizlik, onluk, onaltılık ve 2–36 arası her taban. Çok büyük sayılar desteklenir.</p></div>
@@ -281,7 +291,7 @@
         </section>
 
         <!-- ── RENK ── -->
-        <section class="tool-panel tile" id="p-renk">
+        <section class="tool-panel" id="p-renk">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-palette"></i></span>
             <div><h1>Renk kodu çevirici</h1><p>HEX, RGB, HSL, HSV ve CMYK arasında çevir. Herhangi bir CSS renk adını da yazabilirsin.</p></div>
@@ -289,7 +299,7 @@
           <div class="tool-cols">
             <div class="tool-form">
               <label class="field"><span>Renk</span>
-                <span class="color-pick big"><input type="color" id="c-picker" value="#0a84ff" /><input id="c-text" value="#0a84ff" spellcheck="false" /></span>
+                <span class="color-pick big"><input type="color" id="c-picker" value="#ff4a00" /><input id="c-text" value="#ff4a00" spellcheck="false" /></span>
               </label>
               <p class="result-sub" id="c-error"></p>
               <div class="all-table copy-table" id="c-table"></div>
@@ -303,7 +313,7 @@
         </section>
 
         <!-- ── POMODORO ── -->
-        <section class="tool-panel tile" id="p-pomodoro">
+        <section class="tool-panel" id="p-pomodoro">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-stopwatch"></i></span>
             <div><h1>Pomodoro zamanlayıcı</h1><p>Odak ve mola sürelerini ayarla; 4 turda bir uzun mola verilir.</p></div>
@@ -316,11 +326,6 @@
             </div>
             <div class="pomo-ring">
               <svg viewBox="0 0 220 220" aria-hidden="true">
-                <defs>
-                  <linearGradient id="pomo-grad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#64d2ff" /><stop offset=".5" stop-color="#0a84ff" /><stop offset="1" stop-color="#bf5af2" />
-                  </linearGradient>
-                </defs>
                 <circle class="ring-bg" cx="110" cy="110" r="96" />
                 <circle class="ring-fg" id="pomo-ring" cx="110" cy="110" r="96" />
               </svg>
@@ -344,7 +349,7 @@
         </section>
 
         <!-- ── KRONOMETRE ── -->
-        <section class="tool-panel tile" id="p-kronometre">
+        <section class="tool-panel" id="p-kronometre">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-clock"></i></span>
             <div><h1>Kronometre</h1><p>Salise hassasiyetinde süre tut ve tur kaydet.</p></div>
@@ -361,7 +366,7 @@
         </section>
 
         <!-- ── PDF BİRLEŞTİR ── -->
-        <section class="tool-panel tile" id="p-pdf">
+        <section class="tool-panel" id="p-pdf">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-layer-group"></i></span>
             <div><h1>PDF birleştirici</h1><p>Birden fazla PDF'i istediğin sırayla tek dosyada birleştir.</p></div>
@@ -378,7 +383,7 @@
         </section>
 
         <!-- ── PDF AYIR ── -->
-        <section class="tool-panel tile" id="p-pdf-ayir">
+        <section class="tool-panel" id="p-pdf-ayir">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-scissors"></i></span>
             <div><h1>PDF ayırıcı</h1><p>Bir PDF'ten istediğin sayfaları çıkar ya da her sayfayı ayrı dosya yap.</p></div>
@@ -401,7 +406,7 @@
         </section>
 
         <!-- ── GÖRSEL DÖNÜŞTÜR ── -->
-        <section class="tool-panel tile" id="p-donustur">
+        <section class="tool-panel" id="p-donustur">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-image"></i></span>
             <div><h1>Görsel dönüştürücü</h1><p>PNG, JPG ve WEBP arasında dönüştür; istersen boyutunu küçült ve sıkıştır.</p></div>
@@ -427,7 +432,7 @@
         </section>
 
         <!-- ── GÖRSELDEN PDF ── -->
-        <section class="tool-panel tile" id="p-gorsel-pdf">
+        <section class="tool-panel" id="p-gorsel-pdf">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-image"></i></span>
             <div><h1>Görselden PDF</h1><p>Fotoğrafları ya da taramaları tek bir PDF dosyasında topla.</p></div>
@@ -452,7 +457,7 @@
         </section>
 
         <!-- ── METİN ── -->
-        <section class="tool-panel tile" id="p-metin">
+        <section class="tool-panel" id="p-metin">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-font"></i></span>
             <div><h1>Metin dönüştürücü</h1><p>Büyük/küçük harf, başlık düzeni, Türkçe karakter sadeleştirme ve sayaçlar.</p></div>
@@ -473,7 +478,7 @@
         </section>
 
         <!-- ── KODLAYICI ── -->
-        <section class="tool-panel tile" id="p-kodla">
+        <section class="tool-panel" id="p-kodla">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-code"></i></span>
             <div><h1>Kodlayıcı / çözücü</h1><p>Base64, URL ve HTML karakter kodlaması (UTF-8 uyumlu).</p></div>
@@ -495,7 +500,7 @@
         </section>
 
         <!-- ── SLUG DÖNÜŞTÜRÜCÜ ── -->
-        <section class="tool-panel tile" id="p-slug">
+        <section class="tool-panel" id="p-slug">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-link"></i></span>
             <div><h1>Slug dönüştürücü</h1><p>Başlığı web adresine uygun hale getir: Türkçe karakterleri çevirir, boşluk ve işaretleri temizler. Blog yazısı, ürün ya da sayfa adresleri için.</p></div>
@@ -515,7 +520,7 @@
               <select id="sl-sep"><option value="-">tire  ( - )</option><option value="_">alt çizgi  ( _ )</option><option value=".">nokta  ( . )</option></select>
             </label>
             <label class="field"><span>En fazla uzunluk <b id="sl-max-val">60</b></span><input type="range" id="sl-max" min="0" max="120" step="5" value="60" /></label>
-            <label class="field"><span>Önizleme adresi</span><input type="text" id="sl-base" value="egekavlak.com/blog/" spellcheck="false" /></label>
+            <label class="field"><span>Önizleme adresi</span><input type="text" id="sl-base" value="egekavlak.online/blog/" spellcheck="false" /></label>
           </div>
           <div class="chip-row pw-opts" id="sl-opts">
             <label><input type="checkbox" data-opt="lower" checked> küçük harf</label>
@@ -525,7 +530,7 @@
         </section>
 
         <!-- ── ŞİFRE OLUŞTURUCU ── -->
-        <section class="tool-panel tile" id="p-sifre">
+        <section class="tool-panel" id="p-sifre">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-key"></i></span>
             <div><h1>Şifre oluşturucu</h1><p>Tarayıcının güvenli rastgele sayı üreteciyle güçlü şifre veya akılda kalır parola cümlesi üret. Hiçbir şey sunucuya gitmez.</p></div>
@@ -556,7 +561,7 @@
         </section>
 
         <!-- ── JSON ── -->
-        <section class="tool-panel tile" id="p-json">
+        <section class="tool-panel" id="p-json">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-code"></i></span>
             <div><h1>JSON biçimlendirici</h1><p>JSON'u doğrula, okunur hale getir, küçült ya da anahtarları sırala. Hatanın yerini gösterir.</p></div>
@@ -574,7 +579,7 @@
         </section>
 
         <!-- ── KELİME SAYACI ── -->
-        <section class="tool-panel tile" id="p-sayac">
+        <section class="tool-panel" id="p-sayac">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-calculator"></i></span>
             <div><h1>Kelime sayacı</h1><p>Kelime, karakter, cümle ve paragraf sayısı; okuma ve konuşma süresi, en sık geçen kelimeler ve karakter sınırları.</p></div>
@@ -587,7 +592,7 @@
         </section>
 
         <!-- ── GÖRSEL SIKIŞTIR ── -->
-        <section class="tool-panel tile" id="p-sikistir">
+        <section class="tool-panel" id="p-sikistir">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-compress"></i></span>
             <div><h1>Görsel sıkıştır</h1><p>Fotoğrafları kaliteyi gözle görülür düşürmeden küçült. Her dosya için önce/sonra boyutunu gösterir.</p></div>
@@ -616,7 +621,7 @@
         <!-- ══════════════ DOSYA DÖNÜŞTÜRÜCÜLER ══════════════ -->
 
         <!-- ── OFİS BELGESİ → PDF ── -->
-        <section class="tool-panel tile" id="p-belge">
+        <section class="tool-panel" id="p-belge">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-export"></i></span>
             <div><h1>Belge dönüştürücü</h1><p>Word, PowerPoint ve Excel dosyalarını PDF'e çevir; eski .doc/.ppt/.xls dosyalarını yeni biçimlere, OpenDocument dosyalarını Office'e dönüştür.</p></div>
@@ -636,7 +641,7 @@
         </section>
 
         <!-- ── PDF → GÖRSEL ── -->
-        <section class="tool-panel tile" id="p-pdf-gorsel">
+        <section class="tool-panel" id="p-pdf-gorsel">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-image"></i></span>
             <div><h1>PDF'ten görsele</h1><p>PDF'in her sayfasını JPG ya da PNG olarak kaydet. Birden fazla sayfa ZIP olarak iner.</p></div>
@@ -656,7 +661,7 @@
         </section>
 
         <!-- ── PDF → WORD ── -->
-        <section class="tool-panel tile" id="p-pdf-word">
+        <section class="tool-panel" id="p-pdf-word">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-word"></i></span>
             <div><h1>PDF'ten Word'e</h1><p>PDF'teki metni düzenlenebilir bir Word (DOCX) belgesine aktarır. Başlıklar ve paragraflar korunur.</p></div>
@@ -675,7 +680,7 @@
         </section>
 
         <!-- ── PDF → POWERPOINT ── -->
-        <section class="tool-panel tile" id="p-pdf-pptx">
+        <section class="tool-panel" id="p-pdf-pptx">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-powerpoint"></i></span>
             <div><h1>PDF'ten PowerPoint'e</h1><p>PDF'in her sayfası bir slayt olur. Sunum olarak paylaşılmış PDF'leri PowerPoint ya da Google Slaytlar'da açmak için ideal.</p></div>
@@ -694,7 +699,7 @@
         </section>
 
         <!-- ── EXCEL / CSV ── -->
-        <section class="tool-panel tile" id="p-tablo">
+        <section class="tool-panel" id="p-tablo">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-excel"></i></span>
             <div><h1>Excel & CSV dönüştürücü</h1><p>XLSX, XLS, ODS ve CSV dosyalarını birbirine, ayrıca JSON ve HTML tablosuna çevir. Türkçe Excel için noktalı virgüllü CSV desteklenir.</p></div>
@@ -713,7 +718,7 @@
         </section>
 
         <!-- ── HEIC / SVG / diğer görseller ── -->
-        <section class="tool-panel tile" id="p-heic">
+        <section class="tool-panel" id="p-heic">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-mobile-screen"></i></span>
             <div><h1>HEIC, SVG, AVIF, GIF → JPG / PNG</h1><p>iPhone fotoğraflarını (HEIC), vektörleri (SVG) ve diğer görsel türlerini her yerde açılan JPG, PNG ya da WEBP'ye çevir.</p></div>
@@ -732,10 +737,10 @@
         </section>
 
         <!-- ── FAVICON / ICO ── -->
-        <section class="tool-panel tile" id="p-ico">
+        <section class="tool-panel" id="p-ico">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-icons"></i></span>
-            <div><h1>Favicon & ICO oluşturucu</h1><p>Bir logodan site simgesi paketi üret: favicon.ico (16, 32, 48 px), Apple dokunmatik simgesi, Android simgeleri ve eklenecek HTML kodu.</p></div>
+            <div><h1><span lang="en">Favicon</span> & ICO oluşturucu</h1><p>Bir logodan site simgesi paketi üret: favicon.ico (16, 32, 48 px), Apple dokunmatik simgesi, Android simgeleri ve eklenecek HTML kodu.</p></div>
           </header>
           <div class="tool-cols">
             <div class="tool-form">
@@ -760,7 +765,7 @@
         </section>
 
         <!-- ── SES DÖNÜŞTÜRÜCÜ ── -->
-        <section class="tool-panel tile" id="p-ses">
+        <section class="tool-panel" id="p-ses">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-file-audio"></i></span>
             <div><h1>Ses dönüştürücü & videodan ses çıkar</h1><p>WAV, M4A, OGG, FLAC, AAC, WEBM ses dosyalarını ve MP4/MOV videolarının sesini MP3 ya da WAV'a çevir. İstersen başını ve sonunu kırp.</p></div>
@@ -792,7 +797,7 @@
         <!-- ══════════════ KARİYER ══════════════ -->
 
         <!-- ── İLAN–CV EŞLEŞTİRİCİ ── -->
-        <section class="tool-panel tile" id="p-ilan">
+        <section class="tool-panel" id="p-ilan">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
             <div><h1>İlan–CV eşleştirici</h1><p>İş ilanını ve CV'ni yapıştır. İlandaki anahtar kelimelerden hangilerinin CV'nde olduğunu ve hangilerinin eksik kaldığını gösterir.</p></div>
@@ -819,7 +824,7 @@
         </section>
 
         <!-- ── ÖN YAZI ── -->
-        <section class="tool-panel tile" id="p-onyazi">
+        <section class="tool-panel" id="p-onyazi">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
             <div><h1>Ön yazı oluşturucu</h1><p>Birkaç bilgiyle başvurun için düzgün bir ön yazı taslağı çıkar. Sonra kendi cümlelerinle kişiselleştir.</p></div>
@@ -852,7 +857,7 @@
         </section>
 
         <!-- ── BAŞVURU TAKİP PANOSU ── -->
-        <section class="tool-panel tile" id="p-basvuru">
+        <section class="tool-panel" id="p-basvuru">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-table-columns"></i></span>
             <div><h1>Başvuru takip panosu</h1><p>Staj ve iş başvurularını tek yerde takip et. Kartları sürükleyerek aşamalar arasında taşı. Veriler yalnızca bu tarayıcıda saklanır.</p></div>
@@ -870,7 +875,7 @@
             <button class="btn btn-soft btn-sm" id="jb-export"><i class="fa-solid fa-download"></i> Yedek al (.json)</button>
             <label class="btn btn-soft btn-sm"><input type="file" id="jb-import" accept="application/json,.json" hidden><i class="fa-solid fa-upload"></i> Yedekten yükle</label>
           </div>
-          <dialog class="jb-dialog tile" id="jb-dialog">
+          <dialog class="jb-dialog" id="jb-dialog">
             <form method="dialog" id="jb-edit">
               <h3>Başvuruyu düzenle</h3>
               <div class="field-row">
@@ -897,7 +902,7 @@
         <!-- ══════════════ ÖĞRENCİ ══════════════ -->
 
         <!-- ── NOT ORTALAMASI ── -->
-        <section class="tool-panel tile" id="p-gano">
+        <section class="tool-panel" id="p-gano">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-graduation-cap"></i></span>
             <div><h1>Not ortalaması hesaplayıcı</h1><p>Derslerini, kredilerini ve harf notlarını gir. Dönem ortalamanı (YANO) ve genel ortalamanı (GANO) hesaplar, hedefin için kaç alman gerektiğini söyler.</p></div>
@@ -925,7 +930,7 @@
         </section>
 
         <!-- ── DEVAMSIZLIK ── -->
-        <section class="tool-panel tile" id="p-devamsizlik">
+        <section class="tool-panel" id="p-devamsizlik">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-user-clock"></i></span>
             <div><h1>Devamsızlık hesaplayıcı</h1><p>Her ders için haftalık saati, devamsızlık sınırını ve şimdiye kadar kaçırdığın saati gir. Kaç ders daha kaçırabileceğini görürsün.</p></div>
@@ -940,7 +945,7 @@
         </section>
 
         <!-- ── SINAV GERİ SAYIMI + ÇALIŞMA PLANI ── -->
-        <section class="tool-panel tile" id="p-sinav">
+        <section class="tool-panel" id="p-sinav">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-hourglass-half"></i></span>
             <div><h1>Sınav geri sayımı & çalışma planı</h1><p>Sınavlarını ve konularını gir. Kalan güne göre konuları günlere bölen bir plan çıkarır; son gün tekrar için ayrılır.</p></div>
@@ -965,7 +970,7 @@
         <!-- ══════════════ GELİŞTİRİCİ ══════════════ -->
 
         <!-- ── REGEX ── -->
-        <section class="tool-panel tile" id="p-regex">
+        <section class="tool-panel" id="p-regex">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-asterisk"></i></span>
             <div><h1>Regex test aracı</h1><p>Düzenli ifadeni yaz; eşleşmeler metinde anında vurgulanır ve ifadenin her parçası Türkçe açıklanır.</p></div>
@@ -998,7 +1003,7 @@ Telefon: 0532 123 45 67 · Tarih: 08.11.2026</textarea></div>
         </section>
 
         <!-- ── RENK KONTRASTI ── -->
-        <section class="tool-panel tile" id="p-kontrast">
+        <section class="tool-panel" id="p-kontrast">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-circle-half-stroke"></i></span>
             <div><h1>Renk kontrast denetleyici</h1><p>Metin ve arka plan renginin okunabilirliğini WCAG standardına göre ölçer. Geçmiyorsa en yakın uygun rengi önerir.</p></div>
@@ -1023,7 +1028,7 @@ Telefon: 0532 123 45 67 · Tarih: 08.11.2026</textarea></div>
         </section>
 
         <!-- ── KOD GÖRSELİ ── -->
-        <section class="tool-panel tile" id="p-kodgorsel">
+        <section class="tool-panel" id="p-kodgorsel">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-image"></i></span>
             <div><h1>Kod görseli oluşturucu</h1><p>Kod parçanı renklendirilmiş, paylaşmaya hazır bir görsele dönüştür. LinkedIn, sunum ya da README için.</p></div>
@@ -1058,7 +1063,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── ZAMAN DAMGASI + CRON ── -->
-        <section class="tool-panel tile" id="p-zaman">
+        <section class="tool-panel" id="p-zaman">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
             <div><h1>Zaman damgası & cron açıklayıcı</h1><p>Unix zaman damgasını okunur tarihe çevir (ya da tersi). Cron ifadesinin ne zaman çalışacağını Türkçe açıklar.</p></div>
@@ -1086,7 +1091,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── PROJE ÖNER ── -->
-        <section class="tool-panel tile" id="p-proje-oner">
+        <section class="tool-panel" id="p-proje-oner">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-lightbulb"></i></span>
             <div><h1>Bana proje öner</h1><p>Seviyeni, ilgi alanını ve ayırabileceğin süreyi seç. Sana uygun bir proje fikri, özellik listesi ve adım adım yol haritası çıkar.</p></div>
@@ -1102,10 +1107,10 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── LINKEDIN BAŞLIK & ÖZET ── -->
-        <section class="tool-panel tile" id="p-linkedin">
+        <section class="tool-panel" id="p-linkedin">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-brands fa-linkedin-in"></i></span>
-            <div><h1>LinkedIn başlık & özet oluşturucu</h1><p>Birkaç bilgiyle profilin için başlık seçenekleri ve "Hakkında" metni çıkar. Beğendiğini kopyala, kendi sesine göre düzenle.</p></div>
+            <div><h1><span lang="en">LinkedIn</span> başlık & özet oluşturucu</h1><p>Birkaç bilgiyle profilin için başlık seçenekleri ve "Hakkında" metni çıkar. Beğendiğini kopyala, kendi sesine göre düzenle.</p></div>
           </header>
           <div class="tool-cols">
             <div class="tool-form" id="li-form">
@@ -1133,7 +1138,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── MÜLAKAT HAZIRLIK KARTLARI ── -->
-        <section class="tool-panel tile" id="p-mulakat">
+        <section class="tool-panel" id="p-mulakat">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-user-tie"></i></span>
             <div><h1>Mülakat hazırlık kartları</h1><p>Sık sorulan teknik ve davranışsal sorularla pratik yap. Süreyi başlat, cevabını sesli söyle, sonra ipuçlarına bak.</p></div>
@@ -1158,7 +1163,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── MAAŞ HESAPLAYICI ── -->
-        <section class="tool-panel tile" id="p-maas">
+        <section class="tool-panel" id="p-maas">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-money-bill-wave"></i></span>
             <div><h1>Net–brüt maaş hesaplayıcı (2026)</h1><p>Brütten nete ya da netten brüte. SGK, işsizlik sigortası, gelir vergisi ve damga vergisini 2026 oranlarıyla ay ay hesaplar.</p></div>
@@ -1183,7 +1188,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── DERS PROGRAMI ── -->
-        <section class="tool-panel tile" id="p-ders">
+        <section class="tool-panel" id="p-ders">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-calendar-week"></i></span>
             <div><h1>Ders programı oluşturucu</h1><p>Derslerini gün ve saatleriyle ekle, haftalık programın çıksın. Çakışan dersleri işaretler; telefon duvar kâğıdı olarak indirilebilir.</p></div>
@@ -1200,6 +1205,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
           <div class="tt-wrap"><div class="tt-grid" id="tt-grid"></div></div>
           <div class="btn-row" style="margin-top:14px">
             <button class="btn btn-soft btn-sm" id="tt-png"><i class="fa-solid fa-mobile-screen"></i> Duvar kâğıdı (PNG)</button>
+            <label class="tt-end">Dönem bitişi <input type="date" id="tt-end" /></label>
             <button class="btn btn-soft btn-sm" id="tt-ics"><i class="fa-regular fa-calendar-plus"></i> Takvime ekle (.ics)</button>
             <button class="btn btn-soft btn-sm" id="tt-clear"><i class="fa-solid fa-trash"></i> Temizle</button>
           </div>
@@ -1207,7 +1213,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── BİLGİ KARTLARI ── -->
-        <section class="tool-panel tile" id="p-kart">
+        <section class="tool-panel" id="p-kart">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-layer-group"></i></span>
             <div><h1>Bilgi kartları (aralıklı tekrar)</h1><p>Kendi destelerini oluştur. Bildiğin kartlar daha seyrek, zorlandıkların daha sık karşına çıkar (Leitner yöntemi).</p></div>
@@ -1232,7 +1238,7 @@ console.log(ebob(48, 18)); // 6</textarea></label>
         </section>
 
         <!-- ── SQL OYUN ALANI ── -->
-        <section class="tool-panel tile" id="p-sql">
+        <section class="tool-panel" id="p-sql">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-solid fa-database"></i></span>
             <div><h1>SQL oyun alanı</h1><p>Tarayıcıda çalışan gerçek bir SQLite veritabanı. Hazır öğrenci–ders–not tablolarıyla sorgu yaz ya da görevleri çöz. Hiçbir şey sunucuya gitmez.</p></div>
@@ -1262,7 +1268,7 @@ ORDER BY ad;</textarea></label>
         </section>
 
         <!-- ── README OLUŞTURUCU ── -->
-        <section class="tool-panel tile" id="p-readme">
+        <section class="tool-panel" id="p-readme">
           <header class="tp-head">
             <span class="tp-icon"><i class="fa-brands fa-markdown"></i></span>
             <div><h1>README oluşturucu</h1><p>GitHub projen için düzenli bir README.md hazırla: rozetler, özellikler, kurulum, kullanım ve lisans.</p></div>
@@ -1275,7 +1281,7 @@ ORDER BY ad;</textarea></label>
               </div>
               <label class="field"><span>Tek cümlelik açıklama</span><input data-rm="desc" value="PHP ve SQLite ile yazılmış, admin panelli kişisel portfolyo sitesi." /></label>
               <label class="field"><span>Özellikler <em>(her satıra bir tane)</em></span><textarea data-rm="features" rows="4">Admin panelinden proje, blog ve CV yönetimi
-Ziyaretçiler için 40+ tarayıcı aracı
+Ziyaretçiler için 57 online araç
 Açık / koyu tema, Türkçe / İngilizce</textarea></label>
               <label class="field"><span>Teknolojiler <em>(virgülle — rozet olur)</em></span><input data-rm="tech" value="PHP, SQLite, JavaScript, CSS" /></label>
               <label class="field"><span>Kurulum komutları <em>(her satıra bir komut)</em></span><textarea data-rm="install" rows="3" class="mono">git clone https://github.com/egekavlak/portfolyo.git
@@ -1302,26 +1308,19 @@ php -S localhost:8000 router.php</textarea></label>
 
 
 
-      </div>
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>© <span id="year"></span> Ege Kavlak</span>
-      <a href="index.php">← Ana sayfa</a>
-      <span class="footer-made">Tüm araçlar tarayıcıda çalışır</span>
-    </div>
-  </footer>
+  <footer class="footer"><span>© <span id="year"></span> Ege Kavlak</span><a href="index.php">Ana sayfa</a></footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/vendor/qrcode.min.js?v=5"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-  <script src="js/tools.js"></script>
-  <script src="js/tools-extra.js"></script>
-  <script src="js/tools-more.js"></script>
-  <script src="js/tools-convert.js"></script>
+  <script src="js/tools.js?v=5"></script>
+  <script src="js/tools-extra.js?v=5"></script>
+  <script src="js/tools-more.js?v=5"></script>
+  <script src="js/tools-convert.js?v=5"></script>
   <script>
     // PWA: service worker + "Uygulama olarak yükle"
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

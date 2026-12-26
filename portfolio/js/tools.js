@@ -1,6 +1,6 @@
 /**
  * ARAÇLAR — tools.js
- * Sidebar + QR (11 tür), döviz, 15 birim kategorisi, sayı tabanı, renk,
+ * Araç listesi, arama + QR (11 tür), döviz, 15 birim kategorisi, sayı tabanı, renk,
  * pomodoro, kronometre, PDF birleştir/ayır, görsel dönüştür, görselden PDF,
  * metin dönüştürücü, kodlayıcı, şifre oluşturucu, JSON, kelime sayacı, görsel sıkıştırma.
  * Kariyer / öğrenci / geliştirici araçları: js/tools-extra.js
@@ -23,14 +23,14 @@ function setCookie(name, value, days = 365) {
   document.cookie = `${name}=${value}; expires=${new Date(Date.now() + days * 864e5).toUTCString()}; path=/; SameSite=Lax`;
 }
 const themeBtn = $('theme-toggle');
-const currentTheme = () => root.getAttribute('data-theme') || 'dark';
-const syncThemeIcon = () => { themeBtn.innerHTML = currentTheme() === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>'; };
+const currentTheme = () => root.getAttribute('data-theme') || 'light';
+const syncThemeIcon = () => { themeBtn.innerHTML = currentTheme() === 'dark' ? '<i class="fa-solid fa-sun"></i><span>Açık tema</span>' : '<i class="fa-solid fa-moon"></i><span>Koyu tema</span>'; };
 syncThemeIcon();
 themeBtn.addEventListener('click', () => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   root.setAttribute('data-theme', next); setCookie('theme', next); syncThemeIcon();
 });
-$('hamburger').addEventListener('click', () => { $('hamburger').classList.toggle('open'); $('nav-links').classList.toggle('open'); });
+$('hamburger').addEventListener('click', () => { const open = $('nav-links').classList.toggle('open'); $('hamburger').classList.toggle('open', open); $('hamburger').setAttribute('aria-expanded', open); });
 $('year').textContent = new Date().getFullYear();
 
 let toastTimer;
@@ -78,7 +78,7 @@ const UNIT_CATS = {
   hiz: { name: 'Hız', icon: 'fa-gauge-high', desc: 'km/sa, m/sn, mil/sa, knot, Mach ve ışık hızı.', def: ['kmh', 'mph'], units: {
     ms: ['Metre/saniye', 1], kmh: ['Kilometre/saat', 1 / 3.6], mph: ['Mil/saat', .44704], kn: ['Knot', 1852 / 3600],
     fts: ['Fit/saniye', .3048], mach: ['Mach (deniz seviyesi)', 340.29], c: ['Işık hızı', 299792458] } },
-  zaman: { name: 'Zaman', icon: 'fa-hourglass-half', desc: 'Nanosaniyeden yüzyıla.', def: ['h', 'min'], units: {
+  sure: { name: 'Zaman birimi', icon: 'fa-hourglass-half', desc: 'Nanosaniyeden yüzyıla.', def: ['h', 'min'], units: {
     ns: ['Nanosaniye', 1e-9], us: ['Mikrosaniye', 1e-6], ms: ['Milisaniye', .001], s: ['Saniye', 1], min: ['Dakika', 60],
     h: ['Saat', 3600], d: ['Gün', 86400], w: ['Hafta', 604800], mo: ['Ay (ortalama)', 2629746], y: ['Yıl (365,25 gün)', 31557600],
     dec: ['On yıl', 315576000], cen: ['Yüzyıl', 3155760000] } },
@@ -110,20 +110,10 @@ const UNIT_CATS = {
     hz: ['Hertz', 1], khz: ['Kilohertz', 1e3], mhz: ['Megahertz', 1e6], ghz: ['Gigahertz', 1e9], rpm: ['Devir/dakika (rpm)', 1 / 60] } },
 };
 
-/* ══════════════ ARAÇ LİSTESİ (sidebar) ══════════════ */
+/* ══════════════ ARAÇ LİSTESİ ══════════════ */
+// [başlık, çerçeve rengi (tools.css › data-tone), araçlar]
 const GROUPS = [
-  ['Kod üretici', [{ id: 'qr', name: 'QR kod oluşturucu', icon: 'fa-qrcode' }]],
-  ['Çeviriciler', [
-    { id: 'doviz', name: 'Döviz', icon: 'fa-coins' },
-    ...Object.entries(UNIT_CATS).map(([id, c]) => ({ id, name: c.name, icon: c.icon, panel: 'unit' })),
-    { id: 'taban', name: 'Sayı tabanı', icon: 'fa-hashtag' },
-    { id: 'renk', name: 'Renk kodu', icon: 'fa-palette' },
-  ]],
-  ['Zaman', [
-    { id: 'pomodoro', name: 'Pomodoro', icon: 'fa-stopwatch' },
-    { id: 'kronometre', name: 'Kronometre', icon: 'fa-clock' },
-  ]],
-  ['Dosya dönüştür', [
+  ['Dosya dönüştür', 'cobalt', [
     { id: 'belge', name: 'Word / PowerPoint / Excel → PDF', icon: 'fa-file-export' },
     { id: 'pdf-word', name: 'PDF → Word', icon: 'fa-file-word' },
     { id: 'pdf-pptx', name: 'PDF → PowerPoint', icon: 'fa-file-powerpoint' },
@@ -133,22 +123,21 @@ const GROUPS = [
     { id: 'heic', name: 'HEIC / SVG → JPG', icon: 'fa-mobile-screen' },
     { id: 'ses', name: 'Ses dönüştür (MP3, WAV)', icon: 'fa-file-audio' },
   ]],
-  ['PDF & görsel', [
+  ['PDF & görsel', 'sun', [
     { id: 'pdf', name: 'PDF birleştir', icon: 'fa-layer-group' },
     { id: 'pdf-ayir', name: 'PDF ayır', icon: 'fa-scissors' },
     { id: 'donustur', name: 'Görsel dönüştür', icon: 'fa-image' },
     { id: 'sikistir', name: 'Görsel sıkıştır', icon: 'fa-compress' },
     { id: 'ico', name: 'Favicon & ICO', icon: 'fa-icons' },
   ]],
-  ['Metin', [
-    { id: 'metin', name: 'Metin dönüştürücü', icon: 'fa-font' },
-    { id: 'kodla', name: 'Base64 / URL kodla', icon: 'fa-code' },
-    { id: 'slug', name: 'Slug dönüştürücü', icon: 'fa-link' },
-    { id: 'json', name: 'JSON biçimlendirici', icon: 'fa-file-code' },
-    { id: 'sayac', name: 'Kelime sayacı', icon: 'fa-calculator' },
+  ['Öğrenci', 'plum', [
+    { id: 'gano', name: 'Not ortalaması', icon: 'fa-graduation-cap' },
+    { id: 'devamsizlik', name: 'Devamsızlık', icon: 'fa-user-clock' },
+    { id: 'sinav', name: 'Sınav planı', icon: 'fa-hourglass-half' },
+    { id: 'ders', name: 'Ders programı', icon: 'fa-calendar-week' },
+    { id: 'kart', name: 'Bilgi kartları', icon: 'fa-layer-group' },
   ]],
-  ['Güvenlik', [{ id: 'sifre', name: 'Şifre oluşturucu', icon: 'fa-key' }]],
-  ['Kariyer', [
+  ['Kariyer', 'hot', [
     { id: 'ilan', name: 'İlan–CV eşleştirici', icon: 'fa-magnifying-glass-chart' },
     { id: 'onyazi', name: 'Ön yazı oluşturucu', icon: 'fa-envelope-open-text' },
     { id: 'linkedin', name: 'LinkedIn başlık & özet', icon: 'fa-id-badge' },
@@ -156,14 +145,7 @@ const GROUPS = [
     { id: 'basvuru', name: 'Başvuru takip panosu', icon: 'fa-table-columns' },
     { id: 'maas', name: 'Net–brüt maaş', icon: 'fa-money-bill-wave' },
   ]],
-  ['Öğrenci', [
-    { id: 'gano', name: 'Not ortalaması', icon: 'fa-graduation-cap' },
-    { id: 'devamsizlik', name: 'Devamsızlık', icon: 'fa-user-clock' },
-    { id: 'sinav', name: 'Sınav planı', icon: 'fa-hourglass-half' },
-    { id: 'ders', name: 'Ders programı', icon: 'fa-calendar-week' },
-    { id: 'kart', name: 'Bilgi kartları', icon: 'fa-layer-group' },
-  ]],
-  ['Geliştirici', [
+  ['Geliştirici', 'cobalt', [
     { id: 'regex', name: 'Regex test', icon: 'fa-asterisk' },
     { id: 'sql', name: 'SQL oyun alanı', icon: 'fa-database' },
     { id: 'readme', name: 'README oluşturucu', icon: 'fa-file-lines' },
@@ -172,52 +154,126 @@ const GROUPS = [
     { id: 'zaman', name: 'Zaman damgası & cron', icon: 'fa-clock-rotate-left' },
     { id: 'proje-oner', name: 'Bana proje öner', icon: 'fa-lightbulb' },
   ]],
+  ['Metin', 'sun', [
+    { id: 'metin', name: 'Metin dönüştürücü', icon: 'fa-font' },
+    { id: 'kodla', name: 'Base64 / URL kodla', icon: 'fa-code' },
+    { id: 'slug', name: 'Slug dönüştürücü', icon: 'fa-link' },
+    { id: 'json', name: 'JSON biçimlendirici', icon: 'fa-file-code' },
+    { id: 'sayac', name: 'Kelime sayacı', icon: 'fa-calculator' },
+  ]],
+  ['Çeviriciler', 'plum', [
+    { id: 'doviz', name: 'Döviz', icon: 'fa-coins' },
+    ...Object.entries(UNIT_CATS).map(([id, c]) => ({ id, name: c.name, icon: c.icon, panel: 'unit' })),
+    { id: 'taban', name: 'Sayı tabanı', icon: 'fa-hashtag' },
+    { id: 'renk', name: 'Renk kodu', icon: 'fa-palette' },
+  ]],
+  ['QR & şifre', 'hot', [
+    { id: 'qr', name: 'QR kod oluşturucu', icon: 'fa-qrcode' },
+    { id: 'sifre', name: 'Şifre oluşturucu', icon: 'fa-key' },
+  ]],
+  ['Süre tut', 'cobalt', [
+    { id: 'pomodoro', name: 'Pomodoro', icon: 'fa-stopwatch' },
+    { id: 'kronometre', name: 'Kronometre', icon: 'fa-clock' },
+  ]],
 ];
 const ALIASES = { birim: 'uzunluk' };
-const TOOL_MAP = Object.fromEntries(GROUPS.flatMap(([, items]) => items).map(t => [t.id, t]));
+const TOOL_MAP = Object.fromEntries(GROUPS.flatMap(([, tone, items]) => items.map(t => [t.id, { ...t, tone }])));
+const toolBtn = (t, cls) => `<button class="${cls}" data-tool="${t.id}" type="button"><i class="fa-solid ${t.icon}" aria-hidden="true"></i><span>${t.name}</span></button>`;
 
-$('sb-groups').innerHTML = GROUPS.map(([title, items]) => `
-  <div class="sb-group">
-    <h4>${title}</h4>
-    ${items.map(t => `<button class="sb-item" data-tool="${t.id}" type="button"><i class="fa-solid ${t.icon}"></i><span>${t.name}</span></button>`).join('')}
-  </div>`).join('') + '<p class="sb-empty" id="sb-empty" hidden>Sonuç yok</p>';
+$('sb-groups').innerHTML = GROUPS.map(([title, , items]) => `
+  <div class="sb-group"><h4>${title}</h4>${items.map(t => toolBtn(t, 'sb-item')).join('')}</div>`).join('') + '<p class="sb-empty" hidden>Sonuç yok</p>';
+$('ix-groups').innerHTML = GROUPS.map(([title, tone, items]) => `
+  <section class="ix-g${items.length < 3 ? ' half' : ''}" data-tone="${tone}"><h2>${title}<small>${items.length} araç</small></h2>
+    <div class="ix-list">${items.map(t => toolBtn(t, 'ix-item')).join('')}</div></section>`).join('') + '<p class="ix-empty" hidden></p>';
 
-const trLower = s => s.toLocaleLowerCase('tr-TR');
-$('sb-search').addEventListener('input', e => {
-  const q = trLower(e.target.value.trim());
-  let any = false;
-  document.querySelectorAll('.sb-group').forEach(g => {
+/* Arama: araç adında, bölüm adında ve açıklamasında arar; "sifre" yazınca "Şifre"yi de bulur */
+const fold = t => t.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+const SEARCH = Object.fromEntries(GROUPS.flatMap(([title, , items]) => items.map(t => {
+  const head = t.panel ? null : document.querySelector(`#p-${t.id} .tp-head div`);
+  return [t.id, { name: fold(t.name), all: fold(`${t.name} ${title} ${t.panel ? `${UNIT_CATS[t.id].desc} birim çevir ${Object.values(UNIT_CATS[t.id].units).map(u => u[0]).join(' ')}` : head?.textContent || ''}`) }];
+})));
+function filterTools(box, query) {
+  const words = fold(query.trim()).split(/\s+/).filter(Boolean);
+  const score = id => words.every(w => SEARCH[id].name.includes(w)) ? 2 : words.every(w => SEARCH[id].all.includes(w)) ? 1 : 0;
+  let best = null;
+  box.querySelectorAll('.sb-group, .ix-g').forEach(g => {
     let vis = 0;
-    g.querySelectorAll('.sb-item').forEach(b => {
-      const show = !q || trLower(b.textContent).includes(q);
-      b.hidden = !show; vis += show;
+    g.querySelectorAll('[data-tool]').forEach(b => {
+      const n = score(b.dataset.tool);
+      b.hidden = !n; vis += n > 0;
+      if (words.length && n > (best?.n || 0)) best = { n, id: b.dataset.tool };
     });
-    g.hidden = !vis; any ||= vis > 0;
+    g.hidden = !vis;
   });
-  $('sb-empty').hidden = any;
+  const empty = box.querySelector('.sb-empty, .ix-empty');
+  empty.hidden = !words.length || !!best;
+  empty.textContent = `“${query.trim()}” için araç bulunamadı.`;
+  return best?.id;
+}
+[['sb-search', 'sb-groups'], ['ix-search', 'ix-groups']].forEach(([input, box]) => {
+  $(input).addEventListener('input', e => {
+    filterTools($(box), e.target.value);
+    if (input === 'ix-search') $('ix-recent').hidden = !!e.target.value.trim() || !$('ix-recent-list').children.length;
+  });
+  $(input).addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const id = filterTools($(box), e.target.value); if (id) openTool(id); }
+    if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.target.value = ''; e.target.dispatchEvent(new Event('input')); }
+  });
+});
+addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (!((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') && !(e.key === '/' && !typing)) return;
+  e.preventDefault();
+  const ix = document.body.dataset.view === 'index';
+  if (!ix && innerWidth <= 900) setSidebar(true);
+  $(ix ? 'ix-search' : 'sb-search').focus(); $(ix ? 'ix-search' : 'sb-search').select();
 });
 
-$('sb-current').addEventListener('click', () => {
-  const open = $('sidebar').classList.toggle('open');
+/* Son kullanılanlar (yalnızca bu tarayıcıda) */
+const RECENT = 'recentTools';
+const recent = () => { try { return (JSON.parse(localStorage.getItem(RECENT)) || []).filter(id => TOOL_MAP[id]); } catch { return []; } };
+function drawRecent() {
+  const ids = recent();
+  $('ix-recent').hidden = !ids.length;
+  $('ix-recent-list').innerHTML = ids.map(id => toolBtn(TOOL_MAP[id], 'ix-chip')).join('');
+}
+
+function setSidebar(open) {
+  $('sidebar').classList.toggle('open', open);
   $('sb-current').setAttribute('aria-expanded', open);
-});
+  document.body.classList.toggle('sb-open', open);
+}
+$('sb-current').addEventListener('click', () => setSidebar(!$('sidebar').classList.contains('open')));
 
 const initialized = new Set();
+/** id boşsa araç listesi açılır. push: adres çubuğuna yeni kayıt ekle (geri tuşu çalışsın). */
 function openTool(id, push = true) {
   id = ALIASES[id] || id;
-  if (!TOOL_MAP[id]) id = 'qr';
-  const tool = TOOL_MAP[id];
-  const panelId = 'p-' + (tool.panel || id);
-  document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.tool === id));
-  document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === panelId));
+  const tool = TOOL_MAP[id], body = document.body;
+  if (push && location.hash.slice(1) !== (tool ? id : '')) history.pushState(null, '', tool ? '#' + id : location.pathname + location.search);
+  setSidebar(false);
+  body.dataset.view = tool ? 'tool' : 'index';
+  body.dataset.tone = tool ? tool.tone : 'hot';
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', !!tool && p.id === 'p-' + (tool.panel || id)));
+  document.querySelectorAll('.sb-item').forEach(b => {
+    const on = b.dataset.tool === id;
+    b.classList.toggle('active', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  });
+  scrollTo(0, 0);
+  if (!tool) {
+    document.title = 'Araçlar — Ege Kavlak';
+    drawRecent();
+    window.dispatchEvent(new CustomEvent('toolopen', { detail: '' }));
+    return;
+  }
   $('sb-current-name').textContent = tool.name;
-  $('sidebar').classList.remove('open');
-  if (push) history.replaceState(null, '', '#' + id);
   document.title = `${tool.name} — Araçlar`;
+  const on = document.querySelector('.sb-item.active'), list = $('sb-groups');
+  if (on.offsetTop < list.scrollTop || on.offsetTop + on.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = on.offsetTop - list.clientHeight / 2;
+  try { localStorage.setItem(RECENT, JSON.stringify([id, ...recent().filter(x => x !== id)].slice(0, 6))); } catch { /* gizli sekme */ }
   if (tool.panel === 'unit') setUnitCat(id);
   if (id === 'doviz' && !initialized.has('doviz')) { initialized.add('doviz'); initCurrency(); }
   window.dispatchEvent(new CustomEvent('toolopen', { detail: id }));
-  if (push && window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: 'smooth' });
   trackTool(id);
 }
 
@@ -229,7 +285,7 @@ function trackTool(id) {
   const body = new Blob([JSON.stringify({ type: 'tool_use', ref: id })], { type: 'application/json' });
   if (navigator.sendBeacon) navigator.sendBeacon('php/track.php', body);
 }
-$('sb-groups').addEventListener('click', e => { const b = e.target.closest('.sb-item'); if (b) openTool(b.dataset.tool); });
+document.querySelector('.app').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) openTool(b.dataset.tool); });
 window.addEventListener('hashchange', () => openTool(location.hash.slice(1), false));
 
 /* ══════════════ 1. QR KOD ══════════════ */
@@ -275,34 +331,33 @@ function qrPayload() {
   return '';
 }
 
-const ECL = () => ({ L: QRCode.CorrectLevel.L, M: QRCode.CorrectLevel.M, Q: QRCode.CorrectLevel.Q, H: QRCode.CorrectLevel.H }[$('qr-ecl').value]);
-const scratch = document.createElement('div');
+// js/vendor/qrcode.min.js (qrcode-generator, MIT). Türkçe karakterler için UTF-8.
+if (window.qrcode) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
 
 function drawQR() {
   const text = qrPayload();
   const canvas = $('qr-canvas'), ctx = canvas.getContext('2d');
   $('qr-payload').textContent = text || '(boş)';
   $('qr-error').textContent = '';
-  if (!window.QRCode) { $('qr-error').textContent = 'QR kütüphanesi yüklenemedi.'; return; }
+  if (!window.qrcode) { $('qr-error').textContent = 'QR kütüphanesi yüklenemedi.'; return; }
   let model;
   try {
-    scratch.innerHTML = '';
-    const q = new QRCode(scratch, { text: text || ' ', width: 64, height: 64, correctLevel: ECL() });
-    model = q._oQRCode;
+    model = qrcode(0, $('qr-ecl').value);   // 0: içeriğe göre en küçük boyut
+    model.addData(text || ' '); model.make();
   } catch {
     $('qr-error').textContent = 'İçerik çok uzun. Metni kısalt ya da hata düzeltmeyi düşür.';
     return;
   }
   const size = +$('qr-size').value, margin = +$('qr-margin').value;
-  const n = model.getModuleCount(), total = n + margin * 2;
-  const cell = size / total;
+  // Her karecik tam piksel olsun: yarım pikselde yoğun kodlar okunmaz. Artan boşluk kenara eklenir.
+  const n = model.getModuleCount(), cell = Math.max(1, Math.floor(size / (n + margin * 2)));
+  const off = Math.floor((size - n * cell) / 2);
   canvas.width = canvas.height = size;
   ctx.fillStyle = $('qr-bg').value; ctx.fillRect(0, 0, size, size);
   ctx.fillStyle = $('qr-fg').value;
   for (let r = 0; r < n; r++)
     for (let c = 0; c < n; c++)
-      if (model.isDark(r, c))
-        ctx.fillRect(Math.floor((c + margin) * cell), Math.floor((r + margin) * cell), Math.ceil(cell), Math.ceil(cell));
+      if (model.isDark(r, c)) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
 }
 
 document.querySelectorAll('#qr-types button').forEach(b => b.addEventListener('click', () => {
@@ -345,6 +400,8 @@ const FX_POPULAR = ['TRY', 'USD', 'EUR', 'GBP', 'CHF', 'JPY', 'CNY', 'CAD', 'AUD
 async function initCurrency() {
   try {
     fxNames = await (await fetch(`${FX_API}/currencies`)).json();
+    const tr = new Intl.DisplayNames('tr', { type: 'currency' });
+    Object.keys(fxNames).forEach(c => { fxNames[c] = tr.of(c) || fxNames[c]; });
     const opts = Object.entries(fxNames).map(([c, n]) => `<option value="${c}">${c} — ${escHtml(n)}</option>`).join('');
     $('fx-from').innerHTML = opts; $('fx-to').innerHTML = opts;
     $('fx-from').value = 'USD'; $('fx-to').value = 'TRY';
@@ -962,19 +1019,58 @@ drawPassword();
 /* ══════════════ 15. JSON ══════════════ */
 const sortKeys = v => Array.isArray(v) ? v.map(sortKeys)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort((a, b) => a.localeCompare(b, 'tr')).map(k => [k, sortKeys(v[k])])) : v;
+/** İlk JSON hatasının yeri ve nedeni. Tarayıcı iletileri her zaman konum vermediği için metni kendimiz tararız. */
+function jsonProblem(s) {
+  let i = 0;
+  const stop = (msg, at = i) => { throw { at, msg }; };
+  const ws = () => { while (i < s.length && ' \t\r\n'.includes(s[i])) i++; };
+  const str = () => {
+    const from = i++;
+    while (s[i] !== '"') {
+      if (i >= s.length || s[i] === '\n') stop('metin kapanmamış, sonda " eksik', from);
+      if (s[i] < ' ') stop('metnin içinde sekme gibi özel bir karakter var');
+      if (s[i] === '\\' && !/^\\(["\\/bfnrt]|u[0-9a-f]{4})/i.test(s.slice(i, i + 6))) stop('geçersiz \\ kaçış dizisi');
+      i += s[i] === '\\' ? 2 : 1;
+    }
+    i++;
+  };
+  const list = (close, item) => {
+    i++; ws();
+    if (s[i] === close) return i++;
+    for (;;) {
+      item(); ws();
+      if (s[i] === close) return i++;
+      if (s[i] !== ',') stop(i >= s.length ? `sonda ${close} eksik` : `burada , ya da ${close} olmalı`);
+      const comma = i++; ws();
+      if (s[i] === close) stop('sondaki virgül fazla', comma);
+    }
+  };
+  const value = () => {
+    ws();
+    const c = s[i];
+    if (c === '{') return list('}', () => {
+      ws();
+      if (s[i] !== '"') stop(i >= s.length ? 'sonda } eksik' : 'anahtar çift tırnak içinde olmalı');
+      str(); ws();
+      if (s[i] !== ':') stop('anahtardan sonra : olmalı');
+      i++; value();
+    });
+    if (c === '[') return list(']', value);
+    if (c === '"') return str();
+    const m = /^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/.exec(s.slice(i, i + 400));
+    if (!m) stop(i >= s.length ? 'burada bir değer eksik' : c === "'" ? 'tek tırnak yerine çift tırnak kullan' : 'burada bir değer olmalı');
+    i += m[0].length;
+  };
+  try { value(); ws(); if (i < s.length) stop('JSON burada bitmeliydi, fazladan karakter var'); }
+  catch (e) { if (e.msg) return e; }
+  return null;
+}
 function jsonError(text, err) {
-  // Hata konumunu satır/sütun olarak göster
-  const m = /position (\d+)/.exec(err.message) || /column (\d+)/.exec(err.message);
-  let where = '';
-  if (m && /position/.test(m[0])) {
-    const pos = +m[1], before = text.slice(0, pos);
-    const line = before.split('\n').length, col = pos - before.lastIndexOf('\n');
-    where = ` (satır ${line}, sütun ${col})`;
-  } else {
-    const lm = /line (\d+) column (\d+)/.exec(err.message);
-    if (lm) where = ` (satır ${lm[1]}, sütun ${lm[2]})`;
-  }
-  return `Geçersiz JSON${where}: ${err.message.replace(/^JSON\.parse: |^Unexpected/, m => m === 'Unexpected' ? 'Beklenmeyen' : '')}`;
+  const p = jsonProblem(text);
+  if (!p) return `Geçersiz JSON: ${err.message}`;
+  const before = text.slice(0, p.at);
+  $('js-in').focus(); $('js-in').setSelectionRange(p.at, p.at + 1);
+  return `Geçersiz JSON (satır ${before.split('\n').length}, sütun ${p.at - before.lastIndexOf('\n')}): ${p.msg}.`;
 }
 $('js-actions').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1050,4 +1146,4 @@ $('cmp-run').addEventListener('click', async () => {
 
 /* ══════════════ AÇILIŞ ══════════════ */
 // İlk araç, tools-extra.js de yüklendikten sonra açılır (DOMContentLoaded)
-document.addEventListener('DOMContentLoaded', () => openTool(location.hash.slice(1) || 'qr', false));
+document.addEventListener('DOMContentLoaded', () => openTool(location.hash.slice(1), false));

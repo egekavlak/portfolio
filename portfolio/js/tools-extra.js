@@ -659,7 +659,7 @@ const hexToRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].m
 const rgbToHex = rgb => '#' + rgb.map(v => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
 const lum = rgb => { const [r, g, b] = rgb.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
 const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x); return (l1 + .05) / (l2 + .05); };
-function rgbToHsl([r, g, b]) {
+function rgbListToHsl([r, g, b]) {
   r /= 255; g /= 255; b /= 255;
   const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
   if (max === min) return [0, 0, l];
@@ -675,7 +675,7 @@ function hslToRgb([h, s, l]) {
 }
 /** Tonu koruyup yalnızca açıklığı değiştirerek hedef orana ulaşan en yakın rengi bulur. */
 function nearestPassing(fg, bg, target) {
-  const [h, s, l0] = rgbToHsl(fg);
+  const [h, s, l0] = rgbListToHsl(fg);
   let best = null;
   for (let step = 0; step <= 100; step++) {
     for (const dir of [-1, 1]) {
